@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "dataset_records": 10000,
+  "ordered_lengths_sha256": "a56448cdc821ed601c37b8369c2d2d713101e98edaa0de00c450dcfd916fc2d5",
+  "jsonl_sha256": "5f8f3fd4b6cbdd1f6d1ff8efbdca31b44bda1eafd26e1a13b183241ecb3e38b9",
+  "all_schema_output_order_and_source_prefix_checks": true,
+  "all_complete_chat_token_counts_checked_during_generation": true,
+  "distinct_first_16_token_blocks": 10000,
+  "upstream_compatibility": {
+    "version": "v0.27.0",
+    "source_tree_sha": "4bdc8a788d2e2ce9165d552b3d4d8b72604626bf",
+    "url": "https://github.com/vllm-project/vllm/blob/v0.27.0/vllm/benchmarks/datasets/datasets.py",
+    "source_file_sha256": "e2800997cc7eab9157801307c48857452ae10a3a1869e0c314e7a76766b1cfa5",
+    "methods": [
+      "CustomDataset.sample",
+      "BenchmarkDataset.maybe_oversample_requests"
+    ],
+    "tokenizer": "native Qwen tokenizer.json via tokenizers",
+    "sampled_records_checked": 23,
+    "selected_indices_zero_based": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      23,
+      643,
+      707,
+      2196,
+      4199,
+      5000,
+      9999
+    ],
+    "scope": "Exact upstream sampling methods executed in isolation; no torch/vLLM serving runtime loaded"
+  },
+  "result_checker_fixtures": {
+    "valid_accepted": true,
+    "invalid_cases_rejected": 5
+  },
+  "run_script_dry_run_passed": true,
+  "hardware_serving_executed": false,
+  "tokenizer_source": {
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe"
+  }
+}

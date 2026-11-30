@@ -1,0 +1,6 @@
+data/
+tokenizer/
+results/
+.build/
+__pycache__/
+*.part

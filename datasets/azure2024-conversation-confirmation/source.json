@@ -1,0 +1,125 @@
+{
+  "name": "azure2024-conv-long",
+  "url": "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv",
+  "input": "ContextTokens",
+  "output": "GeneratedTokens",
+  "timestamp": "TIMESTAMP",
+  "minimum_output_exclusive": 1000,
+  "license": "CC-BY",
+  "citation": "DynamoLLM, HPCA 2025; BalanceRoute arXiv:2605.06113 Section 6.1",
+  "source_rows_consumed": 8605900,
+  "eligible_rows_retained": 20000,
+  "excluded": {
+    "output_filter": 8585900
+  },
+  "raw_prefix_bytes": 357714127,
+  "raw_prefix_sha256": "5e0144a7e643f562d2b2a01e48ccdf397214421bf5b9ce2c0ad899e8cc7440c5",
+  "source_etags": [
+    "\"0x8DEC0C583C1F614\""
+  ],
+  "full_source_bytes": 1135195393,
+  "selection": "first 10000 eligible source-order rows; next 10000 eligible rows reserved for confirmation",
+  "timestamp_used_for_admission": false,
+  "clip_lengths": false,
+  "physical_capacity_tokens": 436864,
+  "cohorts": {
+    "primary": {
+      "requests": 10000,
+      "input_sha256": "ab26c1eeadf17eab7a184ba8ac63052ef2ba48b15af54adb413f58a67895ec1e",
+      "source_first_row": 700,
+      "source_last_row": 3363165,
+      "first_timestamp": "2024-05-12 00:00:26.670358+00:00",
+      "last_timestamp": "2024-05-13 05:26:35.314946+00:00",
+      "timestamp_regressions": 0,
+      "prompt": {
+        "mean": 4655.9507,
+        "std": 1223.4124739716815,
+        "cv": 0.2627631933413044,
+        "quantiles": {
+          "min": 696.0,
+          "p50": 4881.0,
+          "p90": 5913.1,
+          "p95": 6323.049999999999,
+          "p99": 7510.060000000001,
+          "max": 7994.0
+        }
+      },
+      "output": {
+        "mean": 1052.4545,
+        "std": 61.6659705976481,
+        "cv": 0.05859252879592238,
+        "quantiles": {
+          "min": 1001.0,
+          "p50": 1024.0,
+          "p90": 1199.0,
+          "p95": 1200.0,
+          "p99": 1200.0,
+          "max": 1200.0
+        }
+      },
+      "context_final": {
+        "mean": 5708.4052,
+        "std": 1233.5758344799724,
+        "cv": 0.21609815548482303,
+        "quantiles": {
+          "min": 1720.0,
+          "p50": 5953.5,
+          "p90": 6972.1,
+          "p95": 7385.0999999999985,
+          "p99": 8527.01,
+          "max": 9122.0
+        }
+      },
+      "prompt_output_pearson": 0.14029525019341127
+    },
+    "confirmation": {
+      "requests": 10000,
+      "input_sha256": "a56448cdc821ed601c37b8369c2d2d713101e98edaa0de00c450dcfd916fc2d5",
+      "source_first_row": 3363567,
+      "source_last_row": 8605900,
+      "first_timestamp": "2024-05-13 05:26:45.410044+00:00",
+      "last_timestamp": "2024-05-14 08:29:19.251621+00:00",
+      "timestamp_regressions": 0,
+      "prompt": {
+        "mean": 4667.4734,
+        "std": 1185.997929463808,
+        "cv": 0.25409848708806954,
+        "quantiles": {
+          "min": 643.0,
+          "p50": 4850.0,
+          "p90": 5889.0,
+          "p95": 6346.0999999999985,
+          "p99": 7479.0700000000015,
+          "max": 7999.0
+        }
+      },
+      "output": {
+        "mean": 1057.5954,
+        "std": 65.14890558436112,
+        "cv": 0.06160097290926296,
+        "quantiles": {
+          "min": 1001.0,
+          "p50": 1024.0,
+          "p90": 1200.0,
+          "p95": 1200.0,
+          "p99": 1200.0,
+          "max": 1200.0
+        }
+      },
+      "context_final": {
+        "mean": 5725.0688,
+        "std": 1197.6541725667557,
+        "cv": 0.20919472139212644,
+        "quantiles": {
+          "min": 1666.0,
+          "p50": 5931.0,
+          "p90": 6951.0,
+          "p95": 7387.049999999999,
+          "p99": 8503.070000000002,
+          "max": 9023.0
+        }
+      },
+      "prompt_output_pearson": 0.15233030155053584
+    }
+  }
+}
