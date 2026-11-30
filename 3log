@@ -1,3 +1,28 @@
+{
+  "scheduler_config": {
+    "dyntra_lb_config": {
+      "enabled": true,
+      "mode": "static",
+      "start_step": 0,
+      "end_step": -1,
+      "balance_interval": 1,
+      "bubble_threshold": 5.0,
+      "max_pause_steps": 4,
+      "min_run_steps": 4,
+      "max_pauses_per_rank": 1,
+      "min_throughput_gain": 0.02,
+      "min_balance_gain": 0.10,
+      "max_balance_throughput_loss": 0.005,
+      "step_latency_fixed_us": 4887.5,
+      "step_latency_per_block_us": 12.8671875,
+      "step_latency_per_seq_us": 0.0,
+      "pause_resume_cost_us": 0.0,
+      "gain_horizon_steps": 4,
+      "enable_diagnostics": true
+    }
+  }
+}
+
 加kvaware分发的配置
 # 开启 P→D 的 KV-aware rank 分发
 export VLLM_ASCEND_KV_BLOCKS_ROUTING=1
