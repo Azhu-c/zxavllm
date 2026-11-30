@@ -1,4 +1,4 @@
-dynam
+kv-aware分发
 ========== 5 轮结果平均值 ==========
 Successful requests:                    1000.00
 Failed requests:                        0.00
@@ -30,7 +30,7 @@ P99 ITL (ms):                           101.75
 说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
 
 
-lb
+kv-aware分发+dyntraLB
 ========== 5 轮结果平均值 ==========
 Successful requests:                    1000.00
 Failed requests:                        0.00
