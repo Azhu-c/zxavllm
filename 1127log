@@ -1,3 +1,117 @@
+[root@node09 routing-motivation]# python3 mean_report.py
+=== BEGIN LATENCY MEAN REPORT ===
+Unit: ms. Mean = arithmetic mean over successful requests, not token-weighted.
+TTFT: scheduled arrival -> first content. TPOT: (last-first content)/(output_tokens-1).
+P50/P95 are request percentiles. Failed/invalid rows are excluded and counted.
+
+SESSION: burst3 | measurement=performance
+run             ok/total   ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+jsq-r1          96/96       6001.736   5902.904  10333.256     36.116     35.119     40.338
+jsq-r2          96/96       5896.436   5924.866  10230.883     35.284     34.226     40.197
+jsq-r3          0/96             N/A        N/A        N/A        N/A        N/A        N/A
+  INCOMPLETE: excluded from repeat summary; failed=96, invalid=0
+kv-r1           96/96       6373.808   6396.922  10149.502     35.234     34.211     39.877
+kv-r2           96/96       5719.993   5706.756  10142.622     35.283     34.215     39.611
+kv-r3           96/96       6111.935   6251.043  10114.405     36.732     35.795     40.307
+rr-r1           96/96       5626.299   5581.047   9858.477     36.146     35.338     40.083
+rr-r2           96/96       5762.008   5807.423   9830.966     36.073     35.252     39.462
+rr-r3           96/96       6401.299   6634.149  10296.192     35.825     35.023     39.209
+
+POLICY SUMMARY: median of per-run statistics, not pooled request percentiles.
+policy          runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr              n=3         5762.008   5807.423   9858.477     36.073     35.252     39.462
+  median output_tokens/s=1547.579
+jsq             n=2         5949.086   5913.885  10282.070     35.700     34.673     40.268
+  median output_tokens/s=1580.687
+kv              n=3         6111.935   6251.043  10142.622     35.283     34.215     39.877
+  median output_tokens/s=1598.351
+
+PER-CLASS: median of per-run class statistics. S/L = short/long input, then output.
+policy/class    runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr/SS           n=3         6013.463   5953.287   9104.680     37.273     37.384     39.573
+rr/SL           n=3         5019.491   4932.812   9814.193     34.768     34.829     35.341
+rr/LS           n=3         5806.750   5211.022   9823.958     37.683     37.992     39.551
+rr/LL           n=3         6353.728   6992.117  10333.527     34.451     34.368     35.193
+jsq/SS          n=2         5951.695   6095.282  10144.683     37.491     37.494     40.614
+jsq/SL          n=2         5441.568   5126.205   9164.435     33.957     34.036     34.608
+jsq/LS          n=2         5819.069   5926.770  10089.703     37.621     37.584     40.351
+jsq/LL          n=2         6584.013   7037.081  10229.501     33.732     33.653     34.526
+kv/SS           n=3         5784.467   5722.752   9354.888     37.539     37.761     40.484
+kv/SL           n=3         6281.162   6346.200   9966.024     33.608     33.704     34.262
+kv/LS           n=3         6071.027   5471.708  10213.285     37.422     37.968     39.892
+kv/LL           n=3         6059.621   6113.594   9954.650     33.525     33.509     34.266
+
+SESSION: check1 | measurement=performance
+run             ok/total   ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr-r1           16/16        770.042    629.804   1276.968     38.920     38.798     47.357
+
+POLICY SUMMARY: median of per-run statistics, not pooled request percentiles.
+policy          runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr              n=1          770.042    629.804   1276.968     38.920     38.798     47.357
+  median output_tokens/s=86.701
+
+PER-CLASS: median of per-run class statistics. S/L = short/long input, then output.
+policy/class    runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr/SS           n=1          710.533    710.484   1107.455     33.605     32.862     36.316
+rr/SL           n=1         1011.433   1232.443   1261.561     45.017     46.752     47.392
+rr/LS           n=1          558.829    535.349    619.447     44.933     45.092     46.977
+rr/LL           n=1          799.373    654.462   1220.071     32.123     31.474     37.564
+
+SESSION: native_burst | measurement=unknown
+run             ok/total   ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+kv-r1           48/48       7410.107   7544.290  10809.826    186.119    186.068    187.393
+  measurement.json missing: experiment type and completeness unverified
+
+POLICY SUMMARY: median of per-run statistics, not pooled request percentiles.
+policy          runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+
+SESSION: r1 | measurement=performance
+run             ok/total   ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+jsq-r1          96/96        614.722    563.648   1284.037     37.155     35.772     42.673
+jsq-r2          96/96        668.202    583.290   1625.404     37.262     35.456     43.129
+jsq-r3          96/96        694.411    572.220   2115.628     37.055     35.452     42.956
+kv-r1           96/96        617.543    587.310   1263.303     37.100     35.434     43.292
+kv-r2           96/96        682.699    567.494   1587.496     37.973     36.853     43.096
+kv-r3           96/96        663.175    592.214   1518.580     37.090     35.430     43.244
+rr-r1           96/96        612.812    585.885   1220.333     37.025     35.453     43.200
+rr-r2           96/96        655.188    573.429   1367.881     36.422     35.054     42.041
+rr-r3           96/96        666.223    571.683   1537.246     37.464     35.599     43.285
+
+POLICY SUMMARY: median of per-run statistics, not pooled request percentiles.
+policy          runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr              n=3          655.188    573.429   1367.881     37.025     35.453     43.200
+  median output_tokens/s=1362.161
+jsq             n=3          668.202    572.220   1625.404     37.155     35.456     42.956
+  median output_tokens/s=1362.341
+kv              n=3          663.175    587.310   1518.580     37.100     35.434     43.244
+  median output_tokens/s=1360.709
+
+PER-CLASS: median of per-run class statistics. S/L = short/long input, then output.
+policy/class    runs       ttft_mean   ttft_p50   ttft_p95  tpot_mean   tpot_p50   tpot_p95
+rr/SS           n=3          534.923    431.221   1280.699     40.327     40.370     44.161
+rr/SL           n=3          537.483    442.900   1188.749     34.161     34.149     35.634
+rr/LS           n=3          778.020    664.866    775.203     39.422     39.994     43.067
+rr/LL           n=3          725.619    670.220   1350.393     34.188     34.317     35.452
+jsq/SS          n=3          560.757    412.504   1810.028     40.441     40.662     43.648
+jsq/SL          n=3          557.998    436.870   1288.853     34.148     34.163     35.547
+jsq/LS          n=3          698.536    670.173    791.656     39.640     40.413     42.579
+jsq/LL          n=3          825.030    664.857   1757.340     34.156     34.321     35.375
+kv/SS           n=3          516.988    419.525   1166.102     40.511     40.674     43.961
+kv/SL           n=3          465.032    433.960    558.639     34.143     34.131     35.573
+kv/LS           n=3          717.119    666.778    847.952     39.647     40.344     43.153
+kv/LL           n=3          866.635    682.361   1954.760     34.147     34.286     35.403
+
+No inference about means was made from summary.csv. Original result files were not changed.
+=== END LATENCY MEAN REPORT ===
+Skipped profiler runs: 5. Warmup/profiler raw-data directories are not scanned.
+
+
+
+
+
+
+
+
 cd /workspace/ycp/vllm_serve_run/routing-motivation
 
 python3 - <<'PY'
