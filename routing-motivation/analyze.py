@@ -139,7 +139,10 @@ def load_metrics(run, meta):
     weights = [max(0, min((metrics[i + 1]["seconds"] if i + 1 < len(metrics)
                           else meta["seconds"]) - point["seconds"], 1.0))
                for i, point in enumerate(metrics)]
-    result = {"state_samples": len(metrics)}
+    result = {"state_samples": len(metrics),
+              "block_sizes_by_rank": {rank["rank"]: rank["block_size"]
+                                      for point in observations for rank in point["ranks"]
+                                      if rank.get("block_size")}}
     for key in ("active_blocks_cv", "owned_blocks_cv", "owned_count_cv"):
         pairs = [(r[key], w) for r, w in zip(metrics, weights) if r[key] is not None]
         result[key + "_mean"] = (sum(v * w for v, w in pairs) / sum(w for _, w in pairs)
@@ -172,7 +175,76 @@ def load_metrics(run, meta):
     return result
 
 
-def route_audit(run, meta):
+def input_kind(label):
+    return label[0] if label in ("SS", "SL", "LS", "LL") else None
+
+
+def routing_request_details(run, selected, block_sizes):
+    """Recover input classes from IDs or unambiguous block bins, never arrival order.
+
+    Older logs need not identify the original client row. Their server request
+    IDs and routed blocks remain exact; class labels are filled only when the
+    recorded block size and input metadata leave no ambiguity.
+    """
+    inputs = rows(run.parent / "requests-input.jsonl") or rows(run / "requests.jsonl")
+    completed = rows(run / "requests.jsonl")
+    client_ids = defaultdict(list)
+    for request in completed:
+        for key in ("response_request_id", "response_id", "proxy_request_id"):
+            identifier = request.get(key)
+            if identifier:
+                client_ids[str(identifier)].append(request)
+    sizes = dict(block_sizes or {})
+    args_file = run / "decoder-effective-args.json"
+    configured_size = None
+    if args_file.exists():
+        args = json.loads(args_file.read_text())
+        for index, arg in enumerate(args):
+            if arg == "--block-size" and index + 1 < len(args):
+                configured_size = int(args[index + 1])
+            elif arg.startswith("--block-size="):
+                configured_size = int(arg.split("=", 1)[1])
+    bins = {}
+    def candidates(size, blocks):
+        if size not in bins:
+            mapping = defaultdict(list)
+            for request in inputs:
+                tokens = request.get("input_tokens", request.get("target_input_tokens"))
+                if isinstance(tokens, int) and tokens > 0:
+                    mapping[math.ceil(tokens / size)].append(request)
+            bins[size] = mapping
+        return bins[size].get(blocks, [])
+    details = []
+    for index, route in enumerate(selected, 1):
+        identifier = str(route.get("request_id", ""))
+        matches = {str(request.get("id")): request for key, requests in client_ids.items()
+                   if identifier == key or (len(key) >= 8 and identifier.startswith(key + "-"))
+                   for request in requests}
+        request = next(iter(matches.values())) if len(matches) == 1 else None
+        size = route.get("block_size") or sizes.get(route["rank"]) or configured_size
+        label = request.get("class") if request else route.get("class")
+        kind = input_kind(label)
+        source = "request_id" if request and kind else "route" if kind else "unavailable"
+        if kind is None and size:
+            possible = candidates(size, route["incoming_blocks"])
+            kinds = {input_kind(r.get("class")) for r in possible}
+            labels = {r.get("class") for r in possible}
+            if len(kinds) == 1 and None not in kinds:
+                kind = next(iter(kinds))
+                label = next(iter(labels)) if len(labels) == 1 else None
+                source = "unambiguous input-block bin"
+        details.append({"route_index": index, "rank": route["rank"],
+                        "request_id": route.get("request_id"),
+                        "client_id": request.get("id") if request else None,
+                        "input_kind": kind or "unknown", "class": label,
+                        "input_tokens": request.get("input_tokens") if request else route.get("input_tokens"),
+                        "requested_output_tokens": request.get("requested_output_tokens") if request else None,
+                        "incoming_blocks": route["incoming_blocks"], "block_size": size,
+                        "classification_source": source})
+    return details
+
+
+def route_audit(run, meta, block_sizes=None):
     selected = []
     for path in (run / "observations").glob("route-*.jsonl"):
         selected.extend(row for row in rows(path) if
@@ -189,9 +261,22 @@ def route_audit(run, meta):
         if row["policy"] in ("kv", "jsq") and (not scores or not 0 <= rank < len(scores)
                                                  or scores[rank] != min(scores)):
             invalid_scores += 1
+    details = routing_request_details(run, selected, block_sizes)
+    csv_file(run / "rank-requests.csv", details)
+    distribution = []
+    for rank in sorted(set(counts) | set(block_sizes or {})):
+        assigned = [row for row in details if row["rank"] == rank]
+        distribution.append({"rank": rank, "requests": len(assigned),
+                             "short_input": sum(r["input_kind"] == "S" for r in assigned),
+                             "long_input": sum(r["input_kind"] == "L" for r in assigned),
+                             "unknown_input": sum(r["input_kind"] == "unknown" for r in assigned),
+                             "incoming_blocks": blocks[rank],
+                             "matched_client_ids": sum(r["client_id"] is not None for r in assigned)})
     return {"routes_recorded": len(selected), "route_policies": dict(policies),
             "routes_by_rank": dict(sorted(counts.items())),
             "incoming_blocks_by_rank": dict(sorted(blocks.items())),
+            "rank_distribution": distribution,
+            "route_input_class_unknown": sum(r["input_kind"] == "unknown" for r in details),
             "route_score_violations": invalid_scores,
             "route_state_age_p95_ms": percentile([r["state_age_ms"] for r in selected], .95)}
 
@@ -467,6 +552,41 @@ def policy_aggregates(summaries):
     return aggregates
 
 
+def print_rank_distribution(group):
+    selected = []
+    for policy in sorted({s["policy"] for s in group}, key=lambda p: ({"rr": 0, "jsq": 1, "kv": 2}.get(p, 99), p)):
+        eligible = [s for s in group if s["policy"] == policy and s["valid"] and s["routes_recorded"]]
+        if eligible:
+            def repeat_order(summary):
+                match = re.search(r"-r(\d+)$", summary["run"])
+                return (int(match.group(1)) if match else math.inf, summary["run"])
+            selected.append(min(eligible, key=repeat_order))
+    if not selected:
+        print("分发表：没有可用的有效轮次分发记录。")
+        return
+    print("\n分发表：各策略首个有记录的有效轮次；S/L 为短/长输入数量，括号为入队 blocks 总量。")
+    print(f"{'Rank':6}" + "".join(f"{s['run']:>22}" for s in selected))
+    ranks = sorted({row["rank"] for s in selected for row in s["rank_distribution"]})
+    for rank in ranks:
+        cells = []
+        for summary in selected:
+            entry = next((r for r in summary["rank_distribution"] if r["rank"] == rank), None)
+            if entry is None:
+                cells.append("N/A")
+                continue
+            text = f"{entry['short_input']}S/{entry['long_input']}L"
+            if entry["unknown_input"]:
+                text += f"/{entry['unknown_input']}?"
+            cells.append(text + f" ({entry['incoming_blocks']})")
+        print(f"{'R' + str(rank):6}" + "".join(f"{cell:>22}" for cell in cells))
+    partial = [s for s in selected if s["routes_recorded"] != s["expected_requests"]]
+    if partial:
+        print("记录覆盖：" + "; ".join(f"{s['run']}={s['routes_recorded']}/{s['expected_requests']}" for s in partial))
+    if any(s["route_input_class_unknown"] for s in selected):
+        print("? 表示日志不足以确定输入类别，未按分发顺序猜测。")
+    print("全部轮次分布：rank-distribution.csv；逐条请求 ID：各轮 rank-requests.csv。")
+
+
 def print_compact(summaries):
     groups = defaultdict(list)
     for summary in summaries:
@@ -481,20 +601,22 @@ def print_compact(summaries):
             print(f"\n{count} 条请求的运行（非 96 条正式实验）")
         else:
             print("\n正式性能汇总")
-        print(f"{'Policy':10} {'valid/runs':>10} {'Output(tok/s)':>15} {'Mean TPOT(ms)':>15}")
+        print(f"{'Policy':10} {'valid/runs':>10} {'Output(tok/s)':>15} {'Mean TPOT(ms)':>15} {'active-KV-CV':>14}")
         for policy in sorted({s["policy"] for s in group}, key=lambda p: ({"rr": 0, "jsq": 1, "kv": 2}.get(p, 99), p)):
             selected = [s for s in group if s["policy"] == policy]
             valid = [s for s in selected if s["valid"] and kind in ("performance", "profile")]
             values = []
-            for key in ("output_tokens_s", "tpot_mean_ms"):
+            for key in ("output_tokens_s", "tpot_mean_ms", "active_blocks_cv_mean"):
                 samples = [s[key] for s in valid if s[key] is not None]
                 values.append(f"{statistics.median(samples):.3f}" if samples else "N/A")
             label = "KV-aware" if policy == "kv" else policy.upper()
-            print(f"{label:10} {str(len(valid)) + '/' + str(len(selected)):>10} {values[0]:>15} {values[1]:>15}")
+            print(f"{label:10} {str(len(valid)) + '/' + str(len(selected)):>10} {values[0]:>15} {values[1]:>15} {values[2]:>14}")
         excluded = [s["run"] for s in group if not s["valid"] or kind not in ("performance", "profile")]
         if excluded:
             print("INCOMPLETE / 未计入汇总：" + ", ".join(excluded))
+        print_rank_distribution(group)
     print("吞吐越高越好，TPOT 越低越好；TPOT 先对请求求均值，跨轮取中位数。")
+    print("active-KV-CV：各轮采样 CV 的时间加权均值，再跨轮取中位数。")
 
 
 def report(session, audit=False, details=False):
@@ -504,7 +626,7 @@ def report(session, audit=False, details=False):
             continue
         summary, meta = performance(run)
         summary.update(load_metrics(run, meta))
-        summary.update(route_audit(run, meta))
+        summary.update(route_audit(run, meta, summary["block_sizes_by_rank"]))
         if meta["measurement"] == "profile":
             summary.update(profiler_metrics(run))
         summaries.append(summary)
@@ -513,6 +635,10 @@ def report(session, audit=False, details=False):
     (session / (prefix + "report.json")).write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")
     aggregates = policy_aggregates(summaries)
     csv_file(session / (prefix + "policy-medians.csv"), aggregates)
+    csv_file(session / "rank-distribution.csv", [
+        {"run": summary["run"], "policy": summary["policy"],
+         "measurement": summary["measurement"], "requests_ok": summary["valid"], **rank}
+        for summary in summaries for rank in summary["rank_distribution"]])
     if not details:
         print_compact(summaries)
         print(f"详细统计已保存在：{session / (prefix + 'summary.csv')}")
