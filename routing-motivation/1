@@ -1,0 +1,5 @@
+正式性能汇总
+Policy     valid/runs   Output(tok/s)   Mean TPOT(ms)
+RR                3/3        1094.162          35.098
+JSQ               3/3        1099.528          34.880
+KV-aware          3/3        1035.060          35.202
