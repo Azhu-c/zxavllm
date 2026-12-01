@@ -1,0 +1,12 @@
+# python tail_report.py results/azure8/kv-r3
+RUN kv-r3: completion=102.350s; successful requests=96/96
+Last observed RUNNING time per rank (s from measurement start):
+  R0: n=13, last~75.10s | R1: n=11, last~73.82s | R2: n=9, last~72.66s | R3: n=12, last~74.71s | R4: n=13, last~74.33s | R5: n=13, last~74.33s | R6: n=17, last~102.25s | R7: n=8, last~46.89s
+Earliest observed drain: R7; latest: R6; last-RUNNING gap~55.35s
+Suffix after the last all-ranks-active sample interval~55.33s
+Last three completed requests (first/last content times are seconds from start):
+request_id                   first(s)   last(s)  output   TPOT(ms)
+azure-464313                   72.838   102.350    1024 28.848    
+azure-319650                   41.301    77.829    1141 32.043    
+azure-997244                   42.281    75.192    1024 32.171    
+Rank times are sampled observations; this report does not measure attention bubbles.
