@@ -1,3 +1,19 @@
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+for p in sorted(Path("results/mixed384").glob("*-r*/decoder-effective-args.json")):
+    args = json.loads(p.read_text())
+    cap = args[args.index("--max-num-seqs") + 1] if "--max-num-seqs" in args else "未指定"
+    files = list((p.parent / "observations").glob("state-*.jsonl"))
+    limits = {}
+    if files:
+        with files[0].open() as f:
+            state = next((json.loads(s) for s in f if s.strip()), {})
+        limits = {r["rank"]: r.get("max_num_seqs") for r in state.get("ranks", [])}
+    print(p.parent.name, "启动上限:", cap, "各rank调度器上限:", limits)
+PY
+
 正式性能汇总
 Policy     valid/runs   Output(tok/s)   Mean TPOT(ms)
 RR                3/3        1094.162          35.098
