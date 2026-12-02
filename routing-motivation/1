@@ -1,4 +1,16 @@
-/home/zWX1544456/ycp/vllm_serve_run/routing-motivation/results/br_vs_kv/br0-r3
+# python tail_report.py /home/zWX1544456/ycp/vllm_serve_run/routing-motivation/results/br_vs_kv/br0-r3
+RUN br0-r3: completion=48.016s; successful requests=96/96
+Last observed RUNNING time per rank (s from measurement start):
+  R0: n=12, last~47.38s | R1: n=12, last~46.21s | R2: n=12, last~43.56s | R3: n=12, last~43.40s | R4: n=12, last~47.90s | R5: n=12, last~43.40s | R6: n=12, last~42.98s | R7: n=12, last~43.40s
+Earliest observed drain: R6; latest: R4; last-RUNNING gap~4.92s
+Suffix after the last all-ranks-active sample interval~4.88s
+Last three completed requests (first/last content times are seconds from start):
+request_id                   first(s)   last(s)  output   TPOT(ms)
+azure-1151564                   7.312    48.016    1199 33.976    
+azure-965519                    6.558    47.497    1200 34.144    
+azure-319650                    7.274    46.336    1141 34.265    
+Rank times are sampled observations; this report does not measure attention bubbles.
+
 
 
 # python3 recover_profile_trace.py results/p_full --run jsq-r1 --ranks 0
