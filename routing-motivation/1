@@ -1,3 +1,17 @@
+# python tail_report.py /home/zWX1544456/ycp/vllm_serve_run/routing-motivation/results/br_vs_kv/kv-r3
+RUN kv-r3: completion=49.564s; successful requests=96/96
+Last observed RUNNING time per rank (s from measurement start):
+  R0: n=13, last~44.76s | R1: n=9, last~44.76s | R2: n=11, last~44.39s | R3: n=11, last~49.54s | R4: n=14, last~47.78s | R5: n=14, last~44.89s | R6: n=10, last~46.89s | R7: n=14, last~44.89s
+Earliest observed drain: R2; latest: R3; last-RUNNING gap~5.14s
+Suffix after the last all-ranks-active sample interval~5.05s
+Last three completed requests (first/last content times are seconds from start):
+request_id                   first(s)   last(s)  output   TPOT(ms)
+azure-965519                    7.259    49.564    1200 35.283    
+azure-1151564                   4.301    47.832    1199 36.336    
+azure-353088                    2.991    46.994    1200 36.700    
+Rank times are sampled observations; this report does not measure attention bubbles.
+
+
 # python tail_report.py /home/zWX1544456/ycp/vllm_serve_run/routing-motivation/results/br_vs_kv/br0-r3
 RUN br0-r3: completion=48.016s; successful requests=96/96
 Last observed RUNNING time per rank (s from measurement start):
