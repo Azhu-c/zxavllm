@@ -1,3 +1,63 @@
+[root@node09 routing-motivation]# grep -n -A 40 -B 2 'Traceback' /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/profiler-export.log
+303-[2026-12-02 12:02:25] [ERROR] [43107] profiler.py: An error occurred: ConcurrentTasksManager.finalize() takes 1 positional argument but 3 were given
+304-[2026-12-02 12:02:25] [ERROR] [43107] profiler.py: Task [DbParser] run failed.
+305:Traceback (most recent call last):
+306-  File "<string>", line 1, in <module>
+307-  File "<string>", line 1, in <listcomp>
+308-  File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/profiler/analysis/prof_common_func/_utils.py", line 55, in wrapper
+309-    result = func(*args, **kwargs)
+310-             ^^^^^^^^^^^^^^^^^^^^^
+311-  File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/profiler/profiler.py", line 414, in analyse
+312-    NpuProfiler.analyse(
+313-  File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/profiler/analysis/_npu_profiler.py", line 41, in analyse
+314-    MultiProcessPool().close_pool()
+315-  File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/profiler/analysis/prof_common_func/_multi_process_pool.py", line 28, in close_pool
+316-    self._pool.shutdown(wait=wait)
+317-  File "/usr/local/python3.11.10/lib/python3.11/concurrent/futures/process.py", line 851, in shutdown
+318-    self._executor_manager_thread.join()
+319-  File "/usr/local/python3.11.10/lib/python3.11/threading.py", line 1119, in join
+320-    self._wait_for_tstate_lock()
+321-  File "/usr/local/python3.11.10/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+322-    if lock.acquire(block, timeout):
+323-       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+324-KeyboardInterrupt
+325-Exception in thread Thread-1:
+326:Traceback (most recent call last):
+327-  File "/usr/local/python3.11.10/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+328-    self.run()
+329-  File "/usr/local/python3.11.10/lib/python3.11/concurrent/futures/process.py", line 344, in run
+330-    result_item, is_broken, cause = self.wait_result_broken_or_wakeup()
+331-                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+332-  File "/usr/local/python3.11.10/lib/python3.11/concurrent/futures/process.py", line 417, in wait_result_broken_or_wakeup
+333-    ready = mp.connection.wait(readers + worker_sentinels)
+334-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+335-  File "/usr/local/python3.11.10/lib/python3.11/multiprocessing/connection.py", line 942, in wait
+336-    selector.register(obj, selectors.EVENT_READ)
+337-  File "/usr/local/python3.11.10/lib/python3.11/selectors.py", line 352, in register
+338-    key = super().register(fileobj, events, data)
+339-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+340-  File "/usr/local/python3.11.10/lib/python3.11/selectors.py", line 238, in register
+341-    key = SelectorKey(fileobj, self._fileobj_lookup(fileobj), events, data)
+342-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+343-  File "/usr/local/python3.11.10/lib/python3.11/selectors.py", line 225, in _fileobj_lookup
+344-    return _fileobj_to_fd(fileobj)
+345-           ^^^^^^^^^^^^^^^^^^^^^^^
+346-  File "/usr/local/python3.11.10/lib/python3.11/selectors.py", line 37, in _fileobj_to_fd
+347-    fd = int(fileobj.fileno())
+348-             ^^^^^^^^^^^^^^^^
+349-  File "/usr/local/python3.11.10/lib/python3.11/multiprocessing/connection.py", line 171, in fileno
+350-    self._check_closed()
+351-  File "/usr/local/python3.11.10/lib/python3.11/multiprocessing/connection.py", line 137, in _check_closed
+352-    raise OSError("handle is closed")
+353-OSError: handle is closed
+354-[2026-12-02 12:02:27] [ERROR] [43107] profiler.py: DB parser failed, parser is fwk_api_db
+355-/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/ASCEND_PROFILER_OUTPUT does not match.
+356-  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+357-[2026-12-02 12:02:28] [INFO] [43107] profiler.py: All profiling data parsed in a total time of 1:12:33.977266
+
+
+
+
 grep -n -A 40 -B 2 'Traceback' /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/profiler-export.log
 
 # python3 profile_quick_report.py results/p_full
