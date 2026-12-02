@@ -1,0 +1,33 @@
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+[2026-12-02 10:49:54] [INFO] [43107] profiler.py: Start parsing profiling data in sync mode at: /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/profiler_info_1.json does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/PROF_000001_20261201195101484_00441534GOHLEDPN/host/start_info does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/PROF_000001_20261201195101484_00441534GOHLEDPN/host/info.json does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+|/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/FRAMEWORK/torch.op_range does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/FRAMEWORK/torch.op_mark does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+[2026-12-02 10:49:55] [WARNING] [43116] profiler.py: The parsing time is expected to exceed 30 minutes, and you can choose to stop the process and use offline parsing.
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\[2026-12-02 11:00:28] [INFO] [43116] profiler.py: CANN profiling data parsed in a total time of 0:10:33.081657
+|//usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt/profiler_metadata.json does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
+[2026-12-02 11:02:10] [WARNING] [43552] profiler.py: Unknown communication op type: hccl_batchGet
