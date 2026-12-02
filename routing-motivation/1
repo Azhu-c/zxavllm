@@ -1,3 +1,5 @@
+grep -n -A 40 -B 2 'Traceback' /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/profiler-export.log
+
 # python3 profile_quick_report.py results/p_full
 只读现有文件：不调用 torch_npu.analyse，不启动模型，不写入结果。
 导出日志：已开始 1 个目录；CANN 子阶段完成记录 1 条；整目录完成记录 1 条。
