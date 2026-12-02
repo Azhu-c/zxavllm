@@ -1,3 +1,29 @@
+# python3 recover_profile_trace.py results/p_full --run jsq-r1 --ranks 0
+只恢复 jsq-r1 的 rank [0]；不会启动模型。请先确认原 report 进程已经退出。
+加载服务器已安装的 Torch-NPU；只导出时间线，设备原始数据转换仍可能耗时。
+实际解析分支：TorchOpParser, TaskQueueParser, TracePreParser, TreeBuildParser, CANNExportParser, CANNTimelineParser, TraceViewParser
+中断回调参数兼容修正：True（仅当前进程及其 fork 子进程；不改安装文件）
+[1/1] 开始 R0: /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+[2026-12-02 13:23:43] [INFO] [90900] profiler.py: Start parsing profiling data in sync mode at: /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/profiler_info_0.json does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/PROF_000001_20261201195101485_00441544ANQEFERP/host/start_info does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/PROF_000001_20261201195101485_00441544ANQEFERP/host/info.json does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/FRAMEWORK/torch.op_range does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/FRAMEWORK/torch.op_mark does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+[2026-12-02 13:23:43] [WARNING] [90909] profiler.py: The parsing time is expected to exceed 30 minutes, and you can choose to stop the process and use offline parsing.
+[2026-12-02 13:32:46] [INFO] [90909] profiler.py: CANN profiling data parsed in a total time of 0:09:03.065723
+[2026-12-02 13:37:19] [INFO] [90900] profiler.py: All profiling data parsed in a total time of 0:13:35.606361
+ERROR: Installed exporter did not return one verifiable parsing result
+
+
+
 [root@node09 routing-motivation]# grep -n -A 40 -B 2 'Traceback' /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/profiler-export.log
 303-[2026-12-02 12:02:25] [ERROR] [43107] profiler.py: An error occurred: ConcurrentTasksManager.finalize() takes 1 positional argument but 3 were given
 304-[2026-12-02 12:02:25] [ERROR] [43107] profiler.py: Task [DbParser] run failed.
