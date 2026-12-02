@@ -1,3 +1,63 @@
+# python3 profile_quick_report.py results/p_full
+只读现有文件：不调用 torch_npu.analyse，不启动模型，不写入结果。
+导出日志：已开始 1 个目录；CANN 子阶段完成记录 1 条；整目录完成记录 1 条。
+最近开始：[2026-12-02 10:49:54] [INFO] [43107] profiler.py: Start parsing profiling data in sync mode at: /workspace/ycp/vllm_serve_run/routing-motivation/results/p_full/jsq-r1/profiler/dp1_pp0_tp0_dcp0_ep1_rank0_441534_20261201195101469_ascend_pt
+最近 CANN 进展：[2026-12-02 11:00:28] [INFO] [43116] profiler.py: CANN profiling data parsed in a total time of 0:10:33.081657
+属主警告行=16，未知通信类型警告行=285。警告次数不是算子耗时或等待时间。
+需要检查：Traceback (most recent call last):
+需要检查：Traceback (most recent call last):
+需要检查：[2026-12-02 12:02:27] [ERROR] [43107] profiler.py: DB parser failed, parser is fwk_api_db
+
+jsq-r1: 原始目录=8，检测到 trace=2；预期 8 个 rank。
+trace 文件存在不等于已验证完整；导出仍运行时，下面只是已写出数据的初步统计。
+rank  attention-calls  mean(us)  summed-kernel(ms)  状态
+R 0  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 1            98592   110.210          10865.779  已有文件统计
+R 2  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 3  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 4  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 5  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 6  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 7  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+当前可读 attention 汇总目录：1/8。不同导出文件没有相加，避免重复计数。
+尚无逐步对齐报告；这些全程均值不能直接解释 attention 空泡。
+一个现有时间线文件：results/p_full/jsq-r1/profiler/dp0_pp0_tp0_dcp0_ep0_rank0_441544_20261201195101470_ascend_pt/ASCEND_PROFILER_OUTPUT/trace_view.json
+
+kv-r1: 原始目录=8，检测到 trace=0；预期 8 个 rank。
+trace 文件存在不等于已验证完整；导出仍运行时，下面只是已写出数据的初步统计。
+rank  attention-calls  mean(us)  summed-kernel(ms)  状态
+R 0  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 1  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 2  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 3  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 4  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 5  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 6  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 7  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+当前可读 attention 汇总目录：0/8。不同导出文件没有相加，避免重复计数。
+尚无逐步对齐报告；这些全程均值不能直接解释 attention 空泡。
+
+rr-r1: 原始目录=8，检测到 trace=0；预期 8 个 rank。
+trace 文件存在不等于已验证完整；导出仍运行时，下面只是已写出数据的初步统计。
+rank  attention-calls  mean(us)  summed-kernel(ms)  状态
+R 0  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 1  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 2  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 3  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 4  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 5  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 6  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+R 7  尚无可用 attention 汇总；等待这个目录导出，无需重跑请求。
+当前可读 attention 汇总目录：0/8。不同导出文件没有相加，避免重复计数。
+尚无逐步对齐报告；这些全程均值不能直接解释 attention 空泡。
+
+mean(us) 是已有设备 attention 算子的平均耗时；summed-kernel(ms) 是耗时累加，不是端到端时间或空泡。
+定位空泡需要对齐同一 decode step/层，并检查 attention 结束之后是否真的在等依赖或通信。
+
+
+
+
+
 br0-r1 启动上限: 64 各rank调度器上限: {0: 64, 1: 64, 2: 64, 3: 64, 4: 64, 5: 64, 6: 64, 7: 64}
 br0-r2 启动上限: 64 各rank调度器上限: {0: 64, 1: 64, 2: 64, 3: 64, 4: 64, 5: 64, 6: 64, 7: 64}
 br0-r3 启动上限: 64 各rank调度器上限: {0: 64, 1: 64, 2: 64, 3: 64, 4: 64, 5: 64, 6: 64, 7: 64}
