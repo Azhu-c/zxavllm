@@ -1,1 +1,2 @@
+(EngineCore_DP3 pid=67988) INFO 12-03 15:01:55 [step_memory_logging.py:26] [step_kv_memory] DP3 wave=0 step=5369 phase=before_step kv_used=655/3237 kv_pct=20.23% kv_free=2582 pool_total=3238 null_blocks=1
 (Worker_DP5_EP5 pid=69484) INFO 12-03 14:59:40 [step_memory_logging.py:68] [step_device_memory] DP5 rank=0 device=npu:5 worker_call=2236 phase=before_execute scheduled_tokens=17 scheduled_reqs=17 device_used=51.63/61.28GiB device_pct=84.26% torch_allocated=48.12GiB torch_reserved=48.69GiB
