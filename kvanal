@@ -1,0 +1,1 @@
+(Worker_DP5_EP5 pid=69484) INFO 12-03 14:59:40 [step_memory_logging.py:68] [step_device_memory] DP5 rank=0 device=npu:5 worker_call=2236 phase=before_execute scheduled_tokens=17 scheduled_reqs=17 device_used=51.63/61.28GiB device_pct=84.26% torch_allocated=48.12GiB torch_reserved=48.69GiB
