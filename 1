@@ -1,3 +1,22 @@
+vllm serve "$MODEL_PATH" \
+  --host 61.28.30.29 \
+  --port 13700 \
+  --tensor-parallel-size 8 \
+  --data-parallel-size 1 \
+  --data-parallel-start-rank 8\
+  --max-num-seqs 64\
+  --block-size 128 \
+  --seed 1024 \
+  --served-model-name "$SERVED_MODEL_NAME" \
+  --max-model-len 36848  \
+  --max-num-batched-tokens 36848  \
+  --trust-remote-code \
+  "${QUANTIZATION_ARGS[@]}" \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY","max_cudagraph_capture_size":32,"cudagraph_capture_sizes":[1,32]}' \
+  --no-enable-prefix-caching \
+  --gpu-memory-utilization 0.9  \
+  --additional-config '{"enable_cpu_binding":true,"ascend_scheduler_config":{"enabled":false}}' \
+
 rg -n 'Available KV cache memory|GPU KV cache size|Maximum concurrency|num_gpu_blocks|# GPU blocks' \
   ./log/decoder_bl.log
 
