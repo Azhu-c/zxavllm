@@ -1,4 +1,47 @@
-  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY",""max_cudagraph_capture_size":256,
+INFO 12-04 18:55:50 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-04 18:55:50 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 12-04 18:55:50 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 18:55:50 [__init__.py:237] Platform plugin ascend is activated
+INFO 12-04 18:55:50 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+INFO 12-04 18:55:57 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+INFO 12-04 18:55:57 [__init__.py:112] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+usage: vllm serve [model_tag] [options]
+vllm serve: error: argument --additional-config: Value {"enable_cpu_binding":true,
+  "ascend_scheduler_config": {"enabled": false},
+    "scheduler_config": {
+    "dyntra_lb_config": {
+      "enabled": true,
+      "mode": "static",
+      "start_step": 0,
+      "end_step": -1,
+      "balance_interval": 1,
+      "bubble_threshold": 5.0,
+      "max_pause_steps": 4,
+      "min_run_steps": 4,
+      "max_pauses_per_rank": 1,
+      "min_throughput_gain": 0.02,
+      "min_balance_gain": 0.10,
+      "max_balance_throughput_loss": 0.005,
+      "step_latency_fixed_us": 4887.5,
+      "step_latency_per_block_us": 12.8671875,
+      "step_latency_per_seq_us": 0.0,
+      "pause_resume_cost_us": 0.0,
+      "gain_horizon_steps": 4,
+      "enable_diagnostics": true
+    } 
+    "dyntra_lb_kv_guard": {
+      "enabled": true,
+      "max_usage_ratio": 0.98,
+      "growth_tokens": 128,
+      "log_interval_steps": 64
+    }
+  }
+  } cannot be converted to <function loads at 0xffffa7ef59e0>.
+
+
+
+
+--compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY",""max_cudagraph_capture_size":256,
     "cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,40,48,56,64,80,96,112,128,160,192,224,256]}' \
 
 usage: vllm serve [model_tag] [options]
