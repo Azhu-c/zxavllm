@@ -1,2 +1,182 @@
+E1204 11:26:33.470939 53427 ../torch_npu/csrc/core/npu/NPUCachingAllocator.cpp:1332] NPU out of memory. Tried to allocate 1.12 GiB (NPU 6; 61.27 GiB total capacity; 56.81 GiB already allocated; 56.81 GiB current active; 808.75 MiB free; 57.34 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+(APIServer pid=50548) INFO:     61.28.30.29:57330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=50548) INFO:     61.28.30.29:57338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029] WorkerProc hit an exception.
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029] Traceback (most recent call last):
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 1021, in worker_busy_loop
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     output = func(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/worker/worker_base.py", line 351, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.worker.execute_model(scheduler_output)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/worker.py", line 658, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     output = self.model_runner.execute_model(scheduler_output, intermediate_tensors)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return func(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/model_runner_v1.py", line 2130, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = self._model_forward(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/model_runner_v1.py", line 2684, in _model_forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = run_model()
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/compilation/acl_graph.py", line 145, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.runnable(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self._call_impl(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return forward_call(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/models/qwen3_moe.py", line 643, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = self.model(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/decorators.py", line 520, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.aot_compiled_fn(self, *args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/_dynamo/aot_compile.py", line 124, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fn(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/models/qwen3_moe.py", line 485, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     def forward(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/caching.py", line 225, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.optimized_call(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 5, in execution_fn
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/piecewise_backend.py", line 380, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return range_entry.runnable(*args)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/compilation/compiler_interface.py", line 363, in compiled_fn
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     result = _inner_fn(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/npu_fx_compiler.py", line 511, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     gm_result = self.run_kernel(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 1760, in kernel
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py", line 826, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fx_run_eagerly(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py", line 897, in fx_run_eagerly
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fx_forward(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 553, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/_ops.py", line 819, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self._op(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 124, in _moe_forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return layer._forward_impl(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/fused_moe.py", line 193, in _forward_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.routed_experts.forward_impl(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/routed_experts.py", line 549, in forward_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     fused_experts_results: FusedExpertsResult = self.quant_method.apply(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/routed_experts.py", line 142, in apply
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     final_hidden_states = moe_comm_method.fused_experts(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/moe_comm_method.py", line 152, in fused_experts
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     routed_out = self.token_dispatcher.token_combine(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/token_dispatcher.py", line 588, in token_combine
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     _, permutated_local_input_tokens, handle = async_all_to_all(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                                                ^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/moe_utils.py", line 41, in async_all_to_all
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     a2a_out = input_.new_empty(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]               ^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029] torch.OutOfMemoryError: NPU out of memory. Tried to allocate 1.12 GiB (NPU 6; 61.27 GiB total capacity; 56.81 GiB already allocated; 56.81 GiB current active; 808.75 MiB free; 57.34 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029] Traceback (most recent call last):
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 1021, in worker_busy_loop
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     output = func(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/worker/worker_base.py", line 351, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.worker.execute_model(scheduler_output)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/worker.py", line 658, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     output = self.model_runner.execute_model(scheduler_output, intermediate_tensors)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return func(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/model_runner_v1.py", line 2130, in execute_model
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = self._model_forward(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/worker/model_runner_v1.py", line 2684, in _model_forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = run_model()
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/compilation/acl_graph.py", line 145, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.runnable(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self._call_impl(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return forward_call(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/models/qwen3_moe.py", line 643, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     hidden_states = self.model(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                     ^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/decorators.py", line 520, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.aot_compiled_fn(self, *args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/_dynamo/aot_compile.py", line 124, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fn(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/models/qwen3_moe.py", line 485, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     def forward(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/caching.py", line 225, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.optimized_call(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 5, in execution_fn
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/compilation/piecewise_backend.py", line 380, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return range_entry.runnable(*args)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/compilation/compiler_interface.py", line 363, in compiled_fn
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     result = _inner_fn(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/npu_fx_compiler.py", line 511, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     gm_result = self.run_kernel(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 1760, in kernel
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py", line 826, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fx_run_eagerly(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch_npu/dynamo/npugraph_ex/_acl_concrete_graph/acl_graph.py", line 897, in fx_run_eagerly
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.fx_forward(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "<string>", line 553, in forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/usr/local/python3.11.10/lib/python3.11/site-packages/torch/_ops.py", line 819, in __call__
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self._op(*args, **kwargs)
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/model_executor/layers/fused_moe/runner/moe_runner.py", line 124, in _moe_forward
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return layer._forward_impl(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/fused_moe.py", line 193, in _forward_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     return self.routed_experts.forward_impl(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/routed_experts.py", line 549, in forward_impl
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     fused_experts_results: FusedExpertsResult = self.quant_method.apply(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/routed_experts.py", line 142, in apply
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     final_hidden_states = moe_comm_method.fused_experts(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/moe_comm_method.py", line 152, in fused_experts
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     routed_out = self.token_dispatcher.token_combine(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/token_dispatcher.py", line 588, in token_combine
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     _, permutated_local_input_tokens, handle = async_all_to_all(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]                                                ^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]   File "/workspace/dyntralb/vllm_ascend/ops/fused_moe/moe_utils.py", line 41, in async_all_to_all
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]     a2a_out = input_.new_empty(
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029]               ^^^^^^^^^^^^^^^^^
+(Worker_DP6_EP6 pid=53427) ERROR 12-04 11:26:33 [multiproc_executor.py:1029] torch.OutOfMemoryError: NPU out of memory. Tried to allocate 1.12 GiB (NPU 6; 61.27 GiB total capacity; 56.81 GiB already allocated; 56.81 GiB current active; 808.75 MiB free; 57.34 GiB reserved in total by PyTorch).If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.
+
+
+
+
+
+
 (EngineCore_DP3 pid=67988) INFO 12-03 15:01:55 [step_memory_logging.py:26] [step_kv_memory] DP3 wave=0 step=5369 phase=before_step kv_used=655/3237 kv_pct=20.23% kv_free=2582 pool_total=3238 null_blocks=1
 (Worker_DP5_EP5 pid=69484) INFO 12-03 14:59:40 [step_memory_logging.py:68] [step_device_memory] DP5 rank=0 device=npu:5 worker_call=2236 phase=before_execute scheduled_tokens=17 scheduled_reqs=17 device_used=51.63/61.28GiB device_pct=84.26% torch_allocated=48.12GiB torch_reserved=48.69GiB
