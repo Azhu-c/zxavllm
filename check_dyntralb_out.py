@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查同一条记录的 Out 非空且 Freeze=False；只打印“有”或“没有”，不写结果文件。"""
+"""输出 Out 非空且 Freeze=False 的所有原始日志行；无匹配打印“没有”，不写结果文件。"""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ ACTION = re.compile(
 )
 
 
-def has_dyntralb_out(lines):
+def iter_dyntralb_out(lines):
     for line in lines:
         for match in ACTION.finditer(ANSI.sub("", line)):
             if match["freeze"].lower() != "false":
@@ -26,8 +26,25 @@ def has_dyntralb_out(lines):
             except ValueError:
                 continue
             if isinstance(out, list) and out:
-                return True
-    return False
+                yield line
+                break  # 同一物理行即使有多条匹配记录，也只输出一次。
+
+
+def has_dyntralb_out(lines):
+    return next(iter_dyntralb_out(lines), None) is not None
+
+
+def print_dyntralb_out(lines):
+    found = False
+    for line in iter_dyntralb_out(lines):
+        if not found:
+            print("有")
+            found = True
+        sys.stdout.write(line)
+        if not line.endswith("\n"):
+            sys.stdout.write("\n")
+    if not found:
+        print("没有")
 
 
 def main():
@@ -36,14 +53,13 @@ def main():
     args = parser.parse_args()
     try:
         if args.log == "-":
-            found = has_dyntralb_out(sys.stdin)
+            print_dyntralb_out(sys.stdin)
         else:
-            with open(args.log, "r", encoding="utf-8-sig", errors="replace") as handle:
-                found = has_dyntralb_out(handle)
+            with open(args.log, "r", encoding="utf-8-sig", errors="replace", newline="") as handle:
+                print_dyntralb_out(handle)
     except OSError as error:
         print(f"读取日志失败：{error}", file=sys.stderr)
         return 2
-    print("有" if found else "没有")
     return 0
 
 
