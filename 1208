@@ -58,3 +58,27 @@ P50 ITL (ms):                           76.12
 P90 ITL (ms):                           126.31
 P99 ITL (ms):                           274.60
 说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] Error in chat completion stream generator.
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] Traceback (most recent call last):
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/async_llm.py", line 586, in generate
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     q = await self.add_request(
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]         ^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/async_llm.py", line 406, in add_request
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     await self._add_request(request, prompt_text, None, 0, queue)
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/async_llm.py", line 436, in _add_request
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     await self.engine_core.add_request_async(request)
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/workspace/dyntralb/vllm_ascend/patch/platform/patch_balance_route.py", line 126, in add_request_async
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     await asyncio.shield(ready)
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] TimeoutError: BR pool admission timed out
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] 
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] The above exception was the direct cause of the following exception:
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] 
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] Traceback (most recent call last):
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/entrypoints/openai/chat_completion/serving.py", line 488, in chat_completion_stream_generator
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     async for res in result_generator:
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/async_llm.py", line 660, in generate
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841]     raise EngineGenerateError() from e
+(APIServer pid=184763) ERROR 12-08 16:47:45 [serving.py:841] vllm.v1.engine.exceptions.EngineGenerateError
