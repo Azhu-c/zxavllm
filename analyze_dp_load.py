@@ -38,6 +38,10 @@ MOD_HEADER = re.compile(r"\[dyntra_lb\]\s*modifications\b", re.I)
 MOD_ACTION = re.compile(
     r"\bDP(?P<rank>\d+)\s*\|\s*Out\s*[:=]\s*(?P<out>\[[^\]]*\])\s*\|\s*"
     r"In\s*[:=]\s*(?P<in>\[[^\]]*\])\s*\|\s*Freeze\s*[:=]\s*(?P<freeze>True|False)\b", re.I)
+PCT_TAG = re.compile(r"\[(step_kv_memory|step_device_util)\]")
+PCT_VALUE = re.compile(r"\b(kv_pct|cube_pct|vector_pct)\s*[:=]\s*([^\s,|;]+)", re.I)
+KEY_VALUE = re.compile(r"\b([A-Za-z_]\w*)\s*=\s*([^\s,|;]+)")
+PERCENT_FIELDS = ("kv_pct", "cube_pct", "vector_pct")
 
 # Keep the user's requested absolute-deviation sum as the final column.
 IMBALANCE_FIELDS = [
@@ -50,16 +54,53 @@ RANK_LOAD_FIELDS = (
     "total", "running_count", "running_blocks", "waiting_count", "waiting_blocks", "request_count",
 )
 RANK_ACTION_FIELDS = ("lb_out", "lb_in", "lb_freeze", "lb_action_count", "lb_association")
-RANK_STEP_FIELDS = (*RANK_LOAD_FIELDS, *RANK_ACTION_FIELDS)
+RANK_PERCENT_FIELDS = (*PERCENT_FIELDS, "pct_association", "pct_source_lines", "util_workers")
+RANK_STEP_FIELDS = (*RANK_LOAD_FIELDS, *RANK_PERCENT_FIELDS, *RANK_ACTION_FIELDS)
 
 
-def rank_step_values(state, rank, actions=()):
+def percentage_values(samples):
+    result = dict.fromkeys(RANK_PERCENT_FIELDS, "")
+    selected = []
+    kv_samples = [sample for sample in samples if sample["kv_pct_raw"] != ""]
+    if kv_samples:
+        chosen = max(kv_samples, key=lambda s: (s["phase"] == "before_step", s["source_line"]))
+        result["kv_pct"] = chosen["kv_pct"]
+        selected.append(chosen)
+    workers = defaultdict(list)
+    for sample in samples:
+        if sample["cube_pct_raw"] != "" or sample["vector_pct_raw"] != "":
+            workers[sample["worker_id"]].append(sample)
+    for metric in ("cube_pct", "vector_pct"):
+        values = {}
+        for worker_id, records in sorted(workers.items()):
+            candidates = [record for record in records if record[metric + "_raw"] != ""]
+            if candidates:
+                chosen = max(candidates, key=lambda s: (s["phase"] == "before_execute", s["source_line"]))
+                values[worker_id] = chosen[metric] if chosen[metric] != "" else None
+                selected.append(chosen)
+            else:
+                values[worker_id] = None
+        if len(values) == 1:
+            value = next(iter(values.values()))
+            result[metric] = value if value is not None else ""
+        elif values:
+            result[metric] = json.dumps(values, ensure_ascii=False, sort_keys=True)
+    if selected:
+        result["pct_association"] = ";".join(sorted({s["association"] for s in selected}))
+        result["pct_source_lines"] = json.dumps(sorted({s["source_line"] for s in selected}))
+    if workers:
+        result["util_workers"] = json.dumps(sorted(workers))
+    return result
+
+
+def rank_step_values(state, rank, actions=(), samples=()):
     result = {}
     for attribute in RANK_LOAD_FIELDS:
         value = getattr(state, attribute) if state is not None else ""
         if state is not None and attribute.endswith("_blocks"):
             value = json.dumps(value)
         result[f"DP{rank}_{attribute}"] = value
+    result.update({f"DP{rank}_{key}": value for key, value in percentage_values(samples).items()})
     values = dict.fromkeys(RANK_ACTION_FIELDS, "")
     if actions:
         # Multiple plans in one step remain ordered, rather than overwriting one another.
@@ -153,7 +194,7 @@ class Route:
 
 
 class Extractor:
-    def __init__(self, ranks=None, max_context_lines=1000):
+    def __init__(self, ranks=None, max_context_lines=1000, strict_metric_steps=False):
         self.requested_ranks = ranks
         self.max_context_lines = max_context_lines
         self.active_run = 1
@@ -176,6 +217,10 @@ class Extractor:
         self.lb_active = {}
         self.lb_last = {}
         self.lb_index = defaultdict(list)
+        self.strict_metric_steps = strict_metric_steps
+        self.util_samples = []
+        self.util_index = defaultdict(list)
+        self.util_step_context = {}
 
     def issue(self, line, kind, message):
         self.issues.append(dict(source_line=line, kind=kind, message=message))
@@ -306,6 +351,85 @@ class Extractor:
                         self.issue(line, "route_total_disagrees", "Route detail total differs from route header")
             except (ValueError, TypeError, KeyError, json.JSONDecodeError) as error:
                 self.issue(line, "parse_error", str(error))
+        self.feed_percentages(text, line)
+
+    def feed_percentages(self, text, line):
+        if not PCT_VALUE.search(text):
+            return
+        tags = list(PCT_TAG.finditer(text))
+        segments = []
+        for index, tag in enumerate(tags):
+            prefix = text[tags[index - 1].end() if index else 0:tag.start()]
+            end = tags[index + 1].start() if index + 1 < len(tags) else len(text)
+            segments.append((tag[1], prefix, text[tag.end():end]))
+        if not segments:
+            segments = [("inline", text, text)]
+        for kind, prefix, body in segments:
+            raw_values = {key.lower(): value for key, value in PCT_VALUE.findall(body)}
+            if not raw_values:
+                continue
+            attrs = dict(KEY_VALUE.findall(body))
+            pids, times = PID.findall(prefix), TIME.findall(prefix)
+            pid, timestamp = (pids[-1] if pids else ""), (times[-1] if times else "")
+            dp, engine = re.search(r"\bDP(\d+)\b", body), ENGINE.search(prefix)
+            rank = int(dp[1]) if dp else int(engine[1]) if engine else ""
+            # A worker PID is not an EngineCore PID and must never trigger an engine restart.
+            run = self.state_run(rank, pid) if engine and rank == int(engine[1]) else self.active_run
+            if rank != "":
+                self.rank_count = max(self.rank_count, rank + 1)
+            else:
+                self.issue(line, "percentage_missing_rank", "Percentage sample retained without a DP rank")
+            parsed = {}
+            for metric in PERCENT_FIELDS:
+                raw = raw_values.get(metric, "")
+                parsed[metric + "_raw"] = raw
+                parsed[metric] = ""
+                if raw.lower().rstrip("%") in ("", "unavailable", "unsupported", "none", "null", "n/a", "na", "-"):
+                    continue
+                try:
+                    value = float(raw.rstrip("%"))
+                    if not math.isfinite(value) or not 0 <= value <= 100:
+                        raise ValueError("expected a finite percentage in [0, 100]")
+                    parsed[metric] = value
+                except ValueError as error:
+                    self.issue(line, "invalid_percentage", f"{metric}={raw}: {error}; raw value retained")
+            wave = int(attrs["wave"]) if attrs.get("wave", "").isdigit() else None
+            step = int(attrs["step"]) if attrs.get("step", "").isdigit() else None
+            candidates = []
+            state = self.latest[run].get(rank)
+            if state is not None:
+                candidates.append((state.source_line, state.wave, state.step))
+            context = self.util_step_context.get((run, rank))
+            if context is not None:
+                candidates.append(context)
+            candidate = max(candidates) if candidates else None
+            context_line, context_wave, context_step = candidate if candidate is not None else (None, None, None)
+            if rank == "":
+                wave, step, association = None, None, "unmatched_missing_rank"
+            elif wave is not None and step is not None:
+                association = "explicit_wave_step"
+                self.util_step_context[(run, rank)] = (line, wave, step)
+            elif self.strict_metric_steps:
+                wave, step, association = None, None, "unmatched_explicit_step_required"
+            elif candidate is None:
+                wave, step, association = None, None, "unmatched_no_prior_dp_step"
+            elif self.max_context_lines and line - context_line > self.max_context_lines:
+                wave, step, association = None, None, "unmatched_context_too_old"
+            elif (wave is not None and wave != context_wave) or (step is not None and step != context_step):
+                wave, step, association = None, None, "unmatched_conflicting_partial_step"
+            else:
+                wave, step, association = context_wave, context_step, "context_prior_dp_step"
+            worker_rank, device = attrs.get("rank", ""), attrs.get("device", "")
+            worker_id = f"rank={worker_rank}/device={device}" if worker_rank or device else f"pid={pid or 'unknown'}"
+            sample = dict(run=run, wave=wave, step=step, rank=rank, kind=kind, worker_rank=worker_rank,
+                          device=device, worker_id=worker_id, worker_call=attrs.get("worker_call", ""),
+                          phase=attrs.get("phase", ""), **parsed, util_source=attrs.get("util_source", ""),
+                          util_status=attrs.get("util_status", ""), association=association,
+                          context_wave=context_wave, context_step=context_step, context_line=context_line,
+                          source_line=line, timestamp=timestamp, ts_unix_ms=attrs.get("ts_unix_ms", ""), pid=pid)
+            self.util_samples.append(sample)
+            if wave is not None and step is not None and rank != "":
+                self.util_index[(run, wave, step, rank)].append(sample)
 
     def feed_dyntralb(self, text, line):
         header, action = MOD_HEADER.search(text), MOD_ACTION.search(text)
@@ -484,13 +608,42 @@ def export_dyntralb(extractor, directory):
         (directory / name).write_text(dyntralb_action_text(extractor, changes_only), encoding="utf-8")
 
 
+def utilization_text(extractor):
+    lines = ["KV / Cube / Vector 百分比提取（数值范围 0～100，例如 6.92 表示 6.92%）",
+             "缺失或 unavailable 留空；同一 DP 的多个 worker 分别保留，不做百分比相加或平均。",
+             "context_prior_dp_step 是前序同 DP 日志的上下文关联；worker_call 未用作 step。",
+             "Cube/Vector 是设备近期统计窗口的利用率，不是该 step 单独的计算利用率。", ""]
+    for (run, wave, step, rank), samples in sorted(extractor.util_index.items()):
+        values = percentage_values(samples)
+        text_values = " ".join(f"{key}={values[key] if values[key] != '' else 'NA'}" for key in PERCENT_FIELDS)
+        lines.append(f"run={run} wave={wave} step={step} DP{rank} | {text_values} | "
+                     f"association={values['pct_association']} | lines={values['pct_source_lines']}")
+    unmatched = [sample for sample in extractor.util_samples if sample["wave"] is None or sample["step"] is None]
+    for sample in unmatched:
+        values = " ".join(f"{key}={sample[key + '_raw'] or 'NA'}" for key in PERCENT_FIELDS)
+        lines.append(f"run={sample['run']} step=NA DP{sample['rank']} worker_call={sample['worker_call']} | "
+                     f"{values} | association={sample['association']} | line={sample['source_line']}")
+    if not extractor.util_samples:
+        lines.append("原日志没有 kv_pct / cube_pct / vector_pct 字段，相关列留空。")
+    return "\n".join(lines) + "\n"
+
+
+def export_utilization(extractor, directory):
+    fields = ["run", "wave", "step", "rank", "kind", "worker_rank", "device", "worker_id", "worker_call", "phase",
+              *PERCENT_FIELDS, *[key + "_raw" for key in PERCENT_FIELDS], "util_source", "util_status", "association",
+              "context_wave", "context_step", "context_line", "source_line", "timestamp", "ts_unix_ms", "pid"]
+    write_csv(directory / "utilization_samples.csv", fields, extractor.util_samples)
+    (directory / "utilization.txt").write_text(utilization_text(extractor), encoding="utf-8")
+
+
 def export(extractor, directory, input_path):
     ranks = list(range(extractor.rank_count))
     grouped_routes = defaultdict(list)
     for route in extractor.routes:
         if route.wave is not None and route.step is not None:
             grouped_routes[(route.run, route.wave, route.step)].append(route)
-    step_keys = sorted({key[:3] for key in extractor.steps} | set(grouped_routes) | {key[:3] for key in extractor.lb_index})
+    step_keys = sorted({key[:3] for key in extractor.steps} | set(grouped_routes) |
+                       {key[:3] for key in extractor.lb_index} | {key[:3] for key in extractor.util_index})
     step_rows = []
     for run, wave, step in step_keys:
         states = {rank: extractor.steps.get((run, wave, step, rank)) for rank in ranks}
@@ -504,7 +657,8 @@ def export(extractor, directory, input_path):
                    routing_policies=";".join(sorted({route.policy for route in routes})),
                    changed_rank_states=";".join(f"DP{rank}" for rank in ranks if (run, wave, step, rank) in extractor.conflicts))
         for rank in ranks:
-            row.update(rank_step_values(states[rank], rank, extractor.lb_index.get((run, wave, step, rank), ())))
+            cell_key = (run, wave, step, rank)
+            row.update(rank_step_values(states[rank], rank, extractor.lb_index.get(cell_key, ()), extractor.util_index.get(cell_key, ())))
         row.update(load_imbalance([states[rank].total for rank in ranks] if not missing else None))
         step_rows.append(row)
     matrix_fields = ["run", "wave", "step", *[f"DP{rank}_{attribute}" for rank in ranks for attribute in RANK_STEP_FIELDS]]
@@ -544,10 +698,12 @@ def export(extractor, directory, input_path):
                  for key in long_fields} for state in extractor.observations)
     write_csv(directory / "rank_steps.csv", long_fields, long_rows)
     export_dyntralb(extractor, directory)
+    export_utilization(extractor, directory)
     write_csv(directory / "issues.csv", ["source_line", "kind", "message"], extractor.issues)
     methods = Counter(route.association for route in extractor.routes)
     summary = dict(input=str(input_path.resolve()), lines_read=extractor.lines_read, ranks=extractor.rank_count,
-                   runs=len({key[0] for key in step_keys} | {route.run for route in extractor.routes}),
+                   runs=len({key[0] for key in step_keys} | {route.run for route in extractor.routes} |
+                            {a["run"] for a in extractor.lb_actions} | {s["run"] for s in extractor.util_samples}),
                    step_rows=len(step_rows), step_observations=len(extractor.observations), route_decisions=len(extractor.routes),
                    associated_routes=sum(route.wave is not None and route.step is not None for route in extractor.routes),
                    unmatched_routes=sum(route.wave is None or route.step is None for route in extractor.routes),
@@ -558,12 +714,16 @@ def export(extractor, directory, input_path):
                    dyntralb_changed_operations=sum(bool(a["out_count"] or a["in_count"]) for a in extractor.lb_actions),
                    dyntralb_unmatched_operations=sum(a["step"] is None or a["wave"] is None for a in extractor.lb_actions),
                    dyntralb_association_counts=dict(Counter(a["association"] for a in extractor.lb_actions)),
+                   utilization_samples=len(extractor.util_samples),
+                   utilization_unmatched_samples=sum(s["wave"] is None or s["step"] is None for s in extractor.util_samples),
+                   utilization_association_counts=dict(Counter(s["association"] for s in extractor.util_samples)),
+                   percentage_units="0..100, e.g. 6.92 means 6.92%; missing/unavailable values are blank; multiple workers are keyed JSON objects",
                    imbalance_columns=IMBALANCE_FIELDS,
                    imbalance_definition="L1=sum|Li-avg|; normalized_L1=L1/sum(Li); population_CV=std_population/avg; max_avg_excess=max(Li)/avg-1; relative metrics are 0 by convention for all-zero loads; incomplete-rank rows are blank.",
                    note="Step totals are directly parsed. Routes without wave/step use the preceding selected-rank step context; this is not an exact event-step timestamp.")
     (directory / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with (directory / "steps.txt").open("w", encoding="utf-8") as handle:
-        handle.write("每行一个 run/wave/step；横向依次为各 DP 的 total blocks、Running数量/数组、Waiting数量/数组、总请求数、DyntraLB Out/In/Freeze计划。\n")
+        handle.write("每行一个 run/wave/step；横向为各 DP 的负载、Run/Wait、kv_pct/cube_pct/vector_pct、DyntraLB Out/In/Freeze计划。\n")
         handle.write("分发目标直接取 selected；未显式记录 step 的分发按相邻日志关联，关联方式见 routes.csv。\n")
         for row in step_rows:
             totals = " ".join(
@@ -573,6 +733,9 @@ def export(extractor, directory, input_path):
                 f" {row[f'DP{rank}_running_blocks'] if row[f'DP{rank}_running_blocks'] != '' else 'NA'}"
                 f" Wait({row[f'DP{rank}_waiting_count'] if row[f'DP{rank}_waiting_count'] != '' else 'NA'}):"
                 f" {row[f'DP{rank}_waiting_blocks'] if row[f'DP{rank}_waiting_blocks'] != '' else 'NA'}"
+                f" kv_pct={row[f'DP{rank}_kv_pct'] if row[f'DP{rank}_kv_pct'] != '' else 'NA'}"
+                f" cube_pct={row[f'DP{rank}_cube_pct'] if row[f'DP{rank}_cube_pct'] != '' else 'NA'}"
+                f" vector_pct={row[f'DP{rank}_vector_pct'] if row[f'DP{rank}_vector_pct'] != '' else 'NA'}"
                 f" Out={row[f'DP{rank}_lb_out'] if row[f'DP{rank}_lb_out'] != '' else 'NA'}"
                 f" In={row[f'DP{rank}_lb_in'] if row[f'DP{rank}_lb_in'] != '' else 'NA'}"
                 f" Freeze={row[f'DP{rank}_lb_freeze'] if row[f'DP{rank}_lb_freeze'] != '' else 'NA'}"
@@ -637,7 +800,8 @@ def build_analysis(extractor):
             row[prefix + "_sum"] = sum(values) if values is not None else ""
         for rank in rank_ids:
             state = states.get(rank)
-            row.update(rank_step_values(state, rank, extractor.lb_index.get((run, wave, step, rank), ())))
+            cell_key = (run, wave, step, rank)
+            row.update(rank_step_values(state, rank, extractor.lb_index.get(cell_key, ()), extractor.util_index.get(cell_key, ())))
             request_rows.append(dict(
                 run=run, wave=wave, step=step, rank=rank, observed=int(state is not None),
                 request_count=state.request_count if state is not None else "",
@@ -699,7 +863,7 @@ def build_analysis(extractor):
         incomplete_step_count=sum(not row["complete"] for row in step_rows),
         excluded_step_count=len(step_rows) - len(comparable),
         step_metrics=step_rows, rank_summary=rank_rows, rank_changes=changes, request_counts=request_rows,
-        dyntralb_actions=extractor.lb_actions,
+        dyntralb_actions=extractor.lb_actions, utilization_samples=extractor.util_samples,
         notes=[
             "仅 kv_blocks_step 进入逐步统计；kv_blocks_route 单独保留，不重复计数。",
             "request_count=running_count+waiting_count；Waiting 使用 kv_blocks_step 的完整等待队列口径，包括尚在等待远端 KV 的请求。",
@@ -708,6 +872,10 @@ def build_analysis(extractor):
             "Freeze=True 表示冻结换入，不表示现有 Running 全部停止；两种 Freeze 状态都保留。",
             "无显式 wave/step 的计划优先关联同一打印进程在本次计划区间内的后续 step；否则使用前序 rank step 一致或最新步严格多数的上下文。关联不确定时留空，不自动加一。",
             "同一 DP/step 有多条计划时保留有序嵌套数组和 Freeze 列表；lb_action_count 标明条数。",
+            "kv_pct/cube_pct/vector_pct 保留 0～100 的百分数数值；unavailable/缺失留空，合法的 0 保留。",
+            "worker_call 是 worker 的执行序号，不等于 EngineCore step。缺显式 wave/step 的利用率只按前序同 DP 日志上下文关联，pct_association 和 utilization_samples.csv 保留依据；严格模式只接受显式标签。",
+            "多 worker 的 Cube/Vector 分别保存为带 worker 标识的 JSON，不相加或平均；利用率来自驱动统计窗口，不是逐 step MFU。",
+            "同一 step 的 KV 优先 before_step 样本；Cube/Vector 按 worker 优先 before_execute 样本；同优先级取最后观察，所有原始样本仍保留，不向下一步填充。",
             "只有 rank 齐全、数组校验通过、同一步无状态冲突且 block_size 一致的 step 才进入分析指标和 rank 汇总。",
             "steps.csv 保留提取器按打印 total 计算的原始指标；质量筛选后的分析请看 step_metrics.csv。",
             "缺 rank 留空；不按秒合并 step，不从其他日志或相邻 step 补值。",
@@ -771,6 +939,7 @@ def analysis_text(extractor, analysis):
                      f"pinned={route.pinned}，目标total={selected}，最小total={minimum}；"
                      f"关联wave/step={route.wave}/{route.step} ({route.association})。")
     lines.extend(["", dyntralb_action_text(extractor)])
+    lines.extend(["", utilization_text(extractor)])
     if extractor.issues:
         lines.append(f"解析/一致性提示 {len(extractor.issues)} 条，见 issues.csv。")
     lines.extend(["", "指标和解释边界：", *[f"- {note}" for note in analysis["notes"]]])
@@ -797,6 +966,7 @@ def main():
     parser.add_argument("--overwrite", action="store_true", help="replace this script's generated output files")
     parser.add_argument("--print-actions", action="store_true", help="print every DyntraLB Out/In/Freeze plan to the terminal")
     parser.add_argument("--changes-only", action="store_true", help="print only plans with non-empty Out/In (output files still retain all plans)")
+    parser.add_argument("--strict-metric-steps", action="store_true", help="only attach percentage samples with explicit wave/step; keep unmatched worker samples in utilization_samples.csv")
     args = parser.parse_args()
     if args.ranks is not None and args.ranks < 1:
         parser.error("--ranks must be positive")
@@ -805,18 +975,18 @@ def main():
     directory = args.outdir or args.log.with_name(args.log.stem + "_extracted")
     names = ("steps.csv", "steps_matrix.csv", "routes.csv", "rank_steps.csv", "issues.csv", "summary.json", "steps.txt",
              "step_metrics.csv", "rank_summary.csv", "rank_changes.csv", "request_counts.csv", "analysis.json", "analysis.txt",
-             "dyntralb_actions.csv", "dyntralb_actions.txt", "dyntralb_changes.txt")
+             "dyntralb_actions.csv", "dyntralb_actions.txt", "dyntralb_changes.txt", "utilization_samples.csv", "utilization.txt")
     if args.log.resolve() in {directory.resolve() / name for name in names}:
         parser.error("Input log cannot be one of the output files")
     if not args.overwrite and any((directory / name).exists() for name in names):
         parser.error("Output files already exist; select another -o directory or use --overwrite")
-    extractor = Extractor(args.ranks, args.max_context_lines)
+    extractor = Extractor(args.ranks, args.max_context_lines, args.strict_metric_steps)
     with args.log.open("r", encoding="utf-8-sig", errors="replace") as handle:
         for line, raw in enumerate(handle, 1):
             extractor.feed(raw, line)
     extractor.finish()
-    if not extractor.observations and not extractor.routes and not extractor.lb_actions:
-        parser.error("No complete KV-block or DyntraLB modifications records found")
+    if not extractor.observations and not extractor.routes and not extractor.lb_actions and not extractor.util_samples:
+        parser.error("No complete KV-block, DyntraLB modifications or percentage records found")
     directory.mkdir(parents=True, exist_ok=True)
     summary = export(extractor, directory, args.log)
     analysis = export_analysis(extractor, directory)
@@ -828,6 +998,7 @@ def main():
           f"Out/In非空: {summary['dyntralb_changed_operations']} 条；未关联step: {summary['dyntralb_unmatched_operations']} 条")
     print("逐步横向表见 steps_matrix.csv（含完整负载数组），带指标版本见 steps.csv；请求数见 request_counts.csv；分析见 analysis.txt。")
     print("DyntraLB操作见 dyntralb_actions.txt / .csv；仅换入换出计划见 dyntralb_changes.txt。")
+    print(f"KV/Cube/Vector采样: {summary['utilization_samples']} 条；未关联step: {summary['utilization_unmatched_samples']} 条；明细见 utilization_samples.csv。")
     if args.print_actions or args.changes_only:
         print(dyntralb_action_text(extractor, args.changes_only))
     if summary["issues"]:
