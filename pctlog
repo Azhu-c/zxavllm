@@ -13,3 +13,25 @@
 (Worker_DP4_EP4 pid=187060) INFO 12-08 16:43:54 [step_memory_logging.py:92] [step_device_util] DP4 rank=0 device=npu:4 worker_call=16 phase=before_execute ts_unix_ms=1796719434573 query_ms=0.270 interval_s=1.000 scheduled_tokens=0 scheduled_reqs=0 cube_pct=0.00% vector_pct=42.00% npu_util_pct=21.00% util_source=pyacl util_status=ok
 (Worker_DP6_EP6 pid=187063) INFO 12-08 16:43:54 [step_memory_logging.py:158] [step_device_memory] DP6 rank=0 device=npu:6 worker_call=15 phase=before_execute scheduled_tokens=0 scheduled_reqs=0 device_used=51.69/61.27GiB device_pct=84.37% torch_allocated=48.10GiB torch_reserved=48.59GiB
 (Worker_DP6_EP6 pid=187063) INFO 12-08 16:43:54 [step_memory_logging.py:92] [step_device_util] DP6 rank=0 device=npu:6 worker_call=15 phase=before_execute ts_unix_ms=1796719434573 query_ms=0.220 interval_s=1.000 scheduled_tokens=0 scheduled_reqs=0 cube_pct=0.00% vector_pct=22.00% npu_util_pct=11.00% util_source=pyacl util_status=ok
+
+
+
+
+# python -u /home/zWX1544456/vllm-kv/dp-step-load-analysis/check_dyntralb_out_v2.py /home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-64.log
+有
+[行 19853] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:08 [patch_dyntra_lb_core.py:102]  DP4 | Out: [ 50]      | In: [ 33]       | Freeze: False
+[行 27837] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:16 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 64]      | In: [ 44]       | Freeze: False
+[行 30469] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:18 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 37]       | Freeze: False
+[行 34829] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:23 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 50]       | Freeze: False
+[行 35169] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:23 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 50]       | Freeze: False
+[行 35623] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:23 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 47]       | Freeze: False
+[行 35962] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:24 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 47]       | Freeze: False
+[行 36695] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:24 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 39]       | Freeze: False
+[行 37681] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:25 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 21]       | Freeze: False
+[行 38090] (EngineCore_DP0 pid=185573) INFO 12-08 16:44:26 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 65]      | In: [ 21]       | Freeze: False
+共匹配 10 行
+[root@node09 dp-step-load-analysis]# python -u /home/zWX1544456/vllm-kv/dp-step-load-analysis/check_dyntralb_out_v2.py /home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-128.log
+有
+[行 11030] (EngineCore_DP0 pid=64569) INFO 12-08 12:10:18 [patch_dyntra_lb_core.py:102]  DP7 | Out: [ 47]      | In: [ 38]       | Freeze: False
+[行 19352] (EngineCore_DP0 pid=64569) INFO 12-08 12:10:25 [patch_dyntra_lb_core.py:102]  DP6 | Out: [ 63]      | In: [ 61]       | Freeze: False
+共匹配 2 行
