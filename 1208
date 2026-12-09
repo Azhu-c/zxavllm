@@ -38,6 +38,46 @@ kv_pct记录=39168，重复step记录=0，跳过无DP=0，无step=0，无效wave
 
 
 
+[root@node09 dp-step-load-analysis]# sudo chown -R zWX1544456:users /home/zWX1544456
+[root@node09 dp-step-load-analysis]# python -u count_kv_pct_steps.py /home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-64.log --ranks 8
+日志：/home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-64.log
+按 DP + run/PID + wave + step 去重；优先 before_step，同优先级取最后一条。
+三个阈值累计计数；无效/缺失值不当作0，无显式step的记录不计入。
+
+Rank           steps    valid_kv  missing_kv       >=85%       >=90%       >=95%
+DP0             4704        4704           0        1861        1070          40
+DP1             4704        4704           0        1914         942          11
+DP2             4704        4704           0        1558        1048          49
+DP3             4704        4704           0        1915         963           0
+DP4             4704        4704           0        1642        1018           0
+DP5             4704        4704           0        1879         970           0
+DP6             4704        4704           0        1789         746           0
+DP7             4704        4704           0        1752         893           0
+
+steps=出现kv_pct字段的去重step数；valid_kv=有效数值step数；missing_kv=无效值step数。
+kv_pct记录=37632，重复step记录=0，跳过无DP=0，无step=0，无效wave=0。
+[root@node09 dp-step-load-analysis]# python -u count_kv_pct_steps.py /home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-128.log --ranks 8
+日志：/home/zWX1544456/ycp/vllm_serve_run/261208/decoder_lb-128.log
+按 DP + run/PID + wave + step 去重；优先 before_step，同优先级取最后一条。
+三个阈值累计计数；无效/缺失值不当作0，无显式step的记录不计入。
+
+Rank           steps    valid_kv  missing_kv       >=85%       >=90%       >=95%
+DP0             4896        4896           0        2940        2814         235
+DP1             4896        4896           0        2900        2845         113
+DP2             4896        4896           0        2892        2824          96
+DP3             4896        4896           0        2905        2848         101
+DP4             4896        4896           0        2852        2742          97
+DP5             4896        4896           0        2964        2893         106
+DP6             4896        4896           0        2913        2843         113
+DP7             4896        4896           0        2970        2844         104
+
+steps=出现kv_pct字段的去重step数；valid_kv=有效数值step数；missing_kv=无效值step数。
+kv_pct记录=39168，重复step记录=0，跳过无DP=0，无step=0，无效wave=0。
+
+
+
+
+
 
 ========== 1 轮结果平均值 ==========
 Successful requests:                    2000.00
