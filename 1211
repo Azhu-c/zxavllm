@@ -1,3 +1,112 @@
+结果特别好的一组
+========== 10 轮结果平均值 ==========
+Successful requests:                    1000.00
+Failed requests:                        0.00
+Maximum request concurrency:            128.00
+Request rate configured (RPS):          400.00
+Benchmark duration (s):                 88.37
+Total input tokens:                     1368658.00
+Total generated tokens:                 229525.90
+Request throughput (req/s):             11.32
+Output token throughput (tok/s):        2598.74
+Peak output token throughput (tok/s):   3855.10
+Peak concurrent requests:               184.60
+Total token throughput (tok/s):         18095.13
+Mean TTFT (ms):                         1374.52
+Median TTFT (ms):                       1067.32
+P50 TTFT (ms):                          1067.32
+P90 TTFT (ms):                          2966.95
+P99 TTFT (ms):                          4620.99
+Mean TPOT (ms):                         41.62
+Median TPOT (ms):                       40.97
+P50 TPOT (ms):                          40.97
+P90 TPOT (ms):                          45.03
+P99 TPOT (ms):                          56.94
+Mean ITL (ms):                          41.05
+Median ITL (ms):                        37.77
+P50 ITL (ms):                           37.77
+P90 ITL (ms):                           51.26
+P99 ITL (ms):                           116.40
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+============ Serving Benchmark Result (Average) ============
+Successful requests:                     1000.00    
+Failed requests:                         0.00      
+Maximum request concurrency:             128.00    
+Request rate configured (RPS):           400.00    
+Benchmark duration (s):                  99.65     
+Total input tokens:                      1368658.00 
+Total generated tokens:                  229656.10 
+Request throughput (req/s):              10.29     
+Output token throughput (tok/s):         2356.10   
+Peak output token throughput (tok/s):    3621.60   
+Peak concurrent requests:                186.20    
+Total token throughput (tok/s):          16444.90  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1423.28   
+Median TTFT (ms):                        1094.34   
+P50 TTFT (ms):                           1094.34   
+P90 TTFT (ms):                           2961.79   
+P99 TTFT (ms):                           4522.98   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          46.55     
+Median TPOT (ms):                        43.49     
+P50 TPOT (ms):                           43.49     
+P90 TPOT (ms):                           54.18     
+P99 TPOT (ms):                           82.50     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           46.61     
+Median ITL (ms):                         40.62     
+P50 ITL (ms):                            40.62     
+P90 ITL (ms):                            56.16     
+P99 ITL (ms):                            170.26    
+==================================================
+
+
+
+
+============ Serving Benchmark Result ============
+Successful requests:                     1000      
+Failed requests:                         0         
+Maximum request concurrency:             128       
+Request rate configured (RPS):           400.00    
+Benchmark duration (s):                  89.90     
+Total input tokens:                      1368658   
+Total generated tokens:                  229436    
+Request throughput (req/s):              11.12     
+Output token throughput (tok/s):         2552.17   
+Peak output token throughput (tok/s):    3840.00   
+Peak concurrent requests:                189.00    
+Total token throughput (tok/s):          17776.70  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1319.54   
+Median TTFT (ms):                        1061.62   
+P50 TTFT (ms):                           1061.62   
+P90 TTFT (ms):                           2776.71   
+P99 TTFT (ms):                           4351.07   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          42.57     
+Median TPOT (ms):                        42.15     
+P50 TPOT (ms):                           42.15     
+P90 TPOT (ms):                           46.46     
+P99 TPOT (ms):                           58.88     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           41.99     
+Median ITL (ms):                         38.42     
+P50 ITL (ms):                            38.42     
+P90 ITL (ms):                            52.80     
+P99 ITL (ms):                            123.63    
+==================================================
+20261023_1237 ✅ 所有 10 轮压测已全部执行完毕！
+
+
+
+
+
+
+
 (EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
 (EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
 (EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
