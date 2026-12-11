@@ -76,3 +76,53 @@
 (APIServer pid=373090) INFO:     Started server process [373090]
 (APIServer pid=373090) INFO:     Waiting for application startup.
 (APIServer pid=373090) INFO:     Application startup complete.
+
+
+
+
+
+
+Failed requests during benchmark run detected (capping to 10):
+Error 0: Internal Server Error
+Error 1: Internal Server Error
+Error 2: Internal Server Error
+Error 3: Internal Server Error
+Error 4: Internal Server Error
+Error 5: Internal Server Error
+Error 6: Internal Server Error
+Error 7: Internal Server Error
+Error 8: Internal Server Error
+Error 9: Internal Server Error
+============ Serving Benchmark Result ============
+Successful requests:                     0         
+Failed requests:                         3000      
+Maximum request concurrency:             1024      
+Request rate configured (RPS):           512.00    
+Benchmark duration (s):                  14.01     
+Total input tokens:                      0         
+Total generated tokens:                  0         
+Request throughput (req/s):              0.00      
+Output token throughput (tok/s):         0.00      
+Peak output token throughput (tok/s):    0.00      
+Peak concurrent requests:                0.00      
+Total token throughput (tok/s):          0.00      
+---------------Time to First Token----------------
+Mean TTFT (ms):                          0.00      
+Median TTFT (ms):                        0.00      
+P50 TTFT (ms):                           0.00      
+P90 TTFT (ms):                           0.00      
+P99 TTFT (ms):                           0.00      
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          0.00      
+Median TPOT (ms):                        0.00      
+P50 TPOT (ms):                           0.00      
+P90 TPOT (ms):                           0.00      
+P99 TPOT (ms):                           0.00      
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           0.00      
+Median ITL (ms):                         0.00      
+P50 ITL (ms):                            0.00      
+P90 ITL (ms):                            0.00      
+P99 ITL (ms):                            0.00      
+==================================================
+20261211_1600 ✅ 所有 1 轮压测已全部执行完毕！
