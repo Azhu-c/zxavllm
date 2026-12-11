@@ -1,3 +1,36 @@
+========== 3 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1024.00
+Request rate configured (RPS):          512.00
+Benchmark duration (s):                 164.63
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             18.23
+Output token throughput (tok/s):        3194.60
+Peak output token throughput (tok/s):   18752.00
+Peak concurrent requests:               1059.33
+Total token throughput (tok/s):         12504.47
+Mean TTFT (ms):                         34471.47
+Median TTFT (ms):                       29325.19
+P50 TTFT (ms):                          29325.19
+P90 TTFT (ms):                          68598.14
+P99 TTFT (ms):                          111158.41
+Mean TPOT (ms):                         54.47
+Median TPOT (ms):                       42.38
+P50 TPOT (ms):                          42.38
+P90 TPOT (ms):                          92.18
+P99 TPOT (ms):                          209.70
+Mean ITL (ms):                          42.09
+Median ITL (ms):                        0.01
+P50 ITL (ms):                           0.01
+P90 ITL (ms):                           95.52
+P99 ITL (ms):                           610.86
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+
 结果特别好的一组
 ========== 10 轮结果平均值 ==========
 Successful requests:                    1000.00
