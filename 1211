@@ -1,0 +1,78 @@
+(EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP2 pid=373883) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP7 pid=373888) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP5 pid=373886) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP0 pid=373881) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP1 pid=373882) INFO 12-11 16:00:11 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP5 pid=373886) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP5 pid=373886) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP0 pid=373881) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP0 pid=373881) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP7 pid=373888) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP7 pid=373888) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP2 pid=373883) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP2 pid=373883) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP1 pid=373882) INFO 12-11 16:00:11 [utils.py:181] No quantization signature detected from model files for "/home/y00906461/models/Qwen3-30B-A3B-Instruct-2507". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+(EngineCore_DP1 pid=373882) INFO 12-11 16:00:11 [platform.py:769] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+(EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP5 pid=373886) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP4 pid=373885) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP0 pid=373881) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP6 pid=373887) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP0 pid=373881) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP7 pid=373888) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP3 pid=373884) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP5 pid=373886) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP7 pid=373888) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP2 pid=373883) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP2 pid=373883) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(EngineCore_DP1 pid=373882) INFO 12-11 16:00:11 [platform.py:1261] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore_DP1 pid=373882) INFO 12-11 16:00:11 [compilation.py:329] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=373090) INFO 12-11 16:00:11 [api_server.py:678] Supported tasks: ['generate']
+(APIServer pid=373090) INFO 12-11 16:00:11 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=373090) WARNING 12-11 16:00:11 [model.py:1726] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=373090) INFO 12-11 16:00:11 [api_server.py:682] Starting vLLM server on http://61.28.30.29:13701
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:51] Available routes are:
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /docs, Methods: GET, HEAD
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /load, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /version, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /health, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /metrics, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /tokenize, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /detokenize, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/models, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /ping, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /ping, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /invocations, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/responses, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/completions, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/messages, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /generative_scoring, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/completions/render, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=373090) INFO 12-11 16:00:11 [launcher.py:60] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=373090) INFO:     Started server process [373090]
+(APIServer pid=373090) INFO:     Waiting for application startup.
+(APIServer pid=373090) INFO:     Application startup complete.
