@@ -104,6 +104,60 @@ P99 ITL (ms):                            123.63
 
 
 
+baseline
+# python summarize_dp_load.py 1211-bl-3000
+BEGIN_DP_SUMMARY v1 dir=1211-bl-3000 log=decoder_bl.log
+expected_ranks=8 parser_issues=0 kv_source=utilization_samples.csv
+RUN=1 steps=12448 comparable=12448 excluded=0 active_run_steps=12332
+BALANCE metric                 n       mean        p95        max
+run_cv_pct                    12448      34.89     113.64     264.58
+run_bubble_blocks             12448      29.02      70.88     144.62
+run_gap_blocks                12448      49.29     115.00     195.00
+total_cv_pct                  12448      34.69     115.59     264.58
+running_reqs_cv_pct           12448      25.23     110.55     264.58
+running_reqs_sum              12448     126.69     282.65     459.00
+waiting_reqs_sum              12448      10.24      60.00     392.00
+kv_gap_pp                     12448       1.56       3.74       5.81
+LOAD: 所有DP共同有效step等权；B=blocks，Req=请求数；以下均值及最大WaitReq。
+DP       n   TotalB     RunB    WaitB   RunReq  WaitReq MaxWaitReq OutRows
+DP0    12448    79.06    73.72     5.34    16.04     1.23    48.00       0
+DP1    12448    78.66    72.69     5.96    15.79     1.30    51.00       0
+DP2    12448    81.12    74.79     6.33    16.00     1.30    48.00       0
+DP3    12448    82.01    75.78     6.23    15.95     1.27    49.00       0
+DP4    12448    82.29    75.57     6.72    15.90     1.33    51.00       0
+DP5    12448    80.58    74.49     6.09    15.97     1.31    49.00       0
+DP6    12448    77.06    71.06     6.00    15.73     1.27    48.00       0
+DP7    12448    77.46    71.63     5.82    15.31     1.23    49.00       0
+KV: n=有效KV step，miss=数据源中该step的值为空/无效；阈值列为次数/占比%，累计计数。
+DP       n miss     mean      p95      max         >=85%         >=90%         >=95%
+DP0    12448    0     2.43     5.38    13.35         0/0.00         0/0.00         0/0.00
+DP1    12448    0     2.42     6.04    11.21         0/0.00         0/0.00         0/0.00
+DP2    12448    0     2.49     6.49    11.62         0/0.00         0/0.00         0/0.00
+DP3    12448    0     2.52     6.11    13.40         0/0.00         0/0.00         0/0.00
+DP4    12448    0     2.53     6.09    11.74         0/0.00         0/0.00         0/0.00
+DP5    12448    0     2.48     6.15    12.18         0/0.00         0/0.00         0/0.00
+DP6    12448    0     2.37     5.90    10.81         0/0.00         0/0.00         0/0.00
+DP7    12448    0     2.38     5.41    11.92         0/0.00         0/0.00         0/0.00
+KV关联：contextual_cells=0 unmatched_records=0
+UTIL: 原始设备采样等权，不用step补值；每个worker独立；每格=n/mean%/p95%。
+DP   worker                              records          cube              vector                 npu
+DP0  rank=0/device=npu:0                     463     463/22.75/31.00     463/59.34/73.90     463/41.05/47.00
+DP1  rank=0/device=npu:1                     467     467/23.14/31.00     467/53.85/72.70     467/38.50/46.50
+DP2  rank=0/device=npu:2                     468     468/22.88/31.00     468/53.40/72.00     468/38.14/47.00
+DP3  rank=0/device=npu:3                     469     469/23.01/31.00     469/57.56/76.60     469/40.28/47.00
+DP4  rank=0/device=npu:4                     462     462/22.52/30.00     462/55.07/72.00     462/38.80/46.50
+DP5  rank=0/device=npu:5                     457     457/23.41/31.00     457/52.76/76.00     457/38.09/46.60
+DP6  rank=0/device=npu:6                     458     458/22.90/30.00     458/53.25/74.00     458/38.08/46.50
+DP7  rank=0/device=npu:7                     464     464/22.89/32.00     464/55.72/76.00     464/39.31/48.00
+PLAN rows=0 out_rows=0 out_steps=0 out_unmatched_rows=0 in_rows=0 (Out/In非空且Freeze=False，仅计划)
+口径：P95为线性插值；CV单位%，KV gap单位百分点；KV gap仅取各DP都有值的同run/wave/step。
+step/采样等权，不是时间加权；请求数为队列快照，不能相加当作独立请求总数或吞吐。
+END_DP_SUMMARY
+
+
+
+
+
 
 
 
