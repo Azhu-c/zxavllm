@@ -1,3 +1,10 @@
+--compilation-config '{
+  "mode": 3,
+  "cudagraph_mode": "PIECEWISE",
+  "max_cudagraph_capture_size": 1024,
+  "cudagraph_capture_sizes": [1,32,64,128,256,512,768,1024]
+}' \
+
 {
   "scheduler_config": {
     "dyntra_lb_config": {
