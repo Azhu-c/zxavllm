@@ -1,0 +1,61 @@
+========== 1 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1000.00
+Request rate configured (RPS):          512.00
+Benchmark duration (s):                 160.41
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             18.70
+Output token throughput (tok/s):        3277.05
+Peak output token throughput (tok/s):   18588.00
+Peak concurrent requests:               1043.00
+Total token throughput (tok/s):         12827.19
+Mean TTFT (ms):                         33295.87
+Median TTFT (ms):                       27969.99
+P50 TTFT (ms):                          27969.99
+P90 TTFT (ms):                          70689.80
+P99 TTFT (ms):                          108305.81
+Mean TPOT (ms):                         53.63
+Median TPOT (ms):                       42.77
+P50 TPOT (ms):                          42.77
+P90 TPOT (ms):                          85.63
+P99 TPOT (ms):                          213.72
+Mean ITL (ms):                          41.60
+Median ITL (ms):                        0.01
+P50 ITL (ms):                           0.01
+P90 ITL (ms):                           108.13
+P99 ITL (ms):                           506.11
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+========== 1 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1000.00
+Request rate configured (RPS):          512.00
+Benchmark duration (s):                 151.56
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             19.79
+Output token throughput (tok/s):        3468.52
+Peak output token throughput (tok/s):   18313.00
+Peak concurrent requests:               1038.00
+Total token throughput (tok/s):         13576.65
+Mean TTFT (ms):                         33335.46
+Median TTFT (ms):                       26567.45
+P50 TTFT (ms):                          26567.45
+P90 TTFT (ms):                          65693.05
+P99 TTFT (ms):                          102421.49
+Mean TPOT (ms):                         54.94
+Median TPOT (ms):                       42.73
+P50 TPOT (ms):                          42.73
+P90 TPOT (ms):                          94.72
+P99 TPOT (ms):                          207.96
+Mean ITL (ms):                          42.82
+Median ITL (ms):                        0.01
+P50 ITL (ms):                           0.01
+P90 ITL (ms):                           84.00
+P99 ITL (ms):                           941.21
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
