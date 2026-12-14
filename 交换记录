@@ -84,3 +84,25 @@
 事件80 step=3269 DP0 -> step=3270: IN_ONLY（下一步仅符合换入，未完成换出）；后续换回检查=NOT_OBSERVED
 事件81 step=3412 DP2 -> step=3413: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=NOT_OBSERVED
 执行检查已按日志完成；未提供服务器planner/实际参数，完整算法合规仍需核对源码和参数。
+
+
+
+
+换出事件=81  独立决策步=81  未关联事件=0  冲突步=0
+T+1 执行  FULL_SWAP=40 IN_ONLY=19 OTHER_CHANGES=22
+换回检查  NOT_OBSERVED=67 RESTORATION_CONSISTENT=10 RESTORE_SCHEDULE_ONLY=4
+FULL_SWAP  见PAUSE=40  该DP远端等待>0=29  等待数未知=0  换回尺寸一致=8
+IN_ONLY  见PAUSE=0  该DP远端等待>0=8  等待数未知=0  换回尺寸一致=0
+OTHER_CHANGES  见PAUSE=14  该DP远端等待>0=20  等待数未知=0  换回尺寸一致=2
+按 run/wave/step 去重。B=max(Running blocks)−均值，越小越均衡。各列相对 T，改善/持平/变差/缺证。
+计划  79/0/2/0  平均Δ=-24.943
+调度  57/0/24/0  平均Δ=-11.522
+T+1  54/0/27/0  平均Δ=-11.508
+T+2  61/0/20/0  平均Δ=-12.287
+FULL_SWAP 的 40 步，T+1  36/0/4/0  平均Δ=-19.550
+IN_ONLY 的 19 步，T+1  2/0/17/0  平均Δ=+8.303
+OTHER_CHANGES 的 22 步，T+1  16/0/6/0  平均Δ=-13.994
+T+1 改善 54 步，其中全局 Running 请求数减少 7 步。
+计划改善且有 T+1 的 79 步，T+1  54/0/25/0  平均Δ=-12.685
+输入检查  CONSISTENT_INPUT=81  规划重放  NOT_RUN=81
+NOT_RUN 表示未重放，无法据此核验收益门槛。
