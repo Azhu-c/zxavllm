@@ -59,3 +59,213 @@
 事件55 step=3685 DP7 -> step=3686: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=RESTORATION_CONSISTENT
 事件56 step=3710 DP5 -> step=3711: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=RESTORE_SCHEDULE_ONLY
 执行检查已按日志完成；未提供服务器planner/实际参数，完整算法合规仍需核对源码和参数。
+
+
+
+提取相关的log
+python -B -u - 1215-lb/analysis.json --log /home/zWX1544456/ycp/vllm_serve_run/261215/decoder_lb.log <<'FOCUS_1215_PY'
+#!/usr/bin/env python3
+"""从 12 月 15 日这批 56 个事件提取 23 条，输出不含原始日志或请求 ID。"""
+import argparse
+import json
+from pathlib import Path
+from itertools import islice
+
+ANOMALIES = {1:(93,3), 9:(2083,5), 15:(3757,0), 34:(770,4), 35:(778,4),
+             53:(3157,1), 55:(3685,7), 56:(3710,5)}
+BURST = dict(enumerate([770,778,786,791,794,802,810,815,818,826,834,842,
+                        850,858,879,887,892], 34))
+WANTED = {**ANOMALIES, **{i:(step,4) for i,step in BURST.items()}}
+
+
+def read_events(stream, chunk=65536):
+    """Incrementally decode a JSON array. Keep at most one large event and read-ahead."""
+    decoder = json.JSONDecoder()
+    buf = ""
+
+    def peek():
+        nonlocal buf
+        buf = buf.lstrip()
+        while not buf:
+            buf = stream.read(chunk)
+            if not buf:
+                return ""
+            buf = buf.lstrip()
+        return buf[0]
+
+    if peek() != "[":
+        raise ValueError("需要交换提取器的 analysis.json，顶层应为事件数组")
+    buf = buf[1:]
+    first = True
+    while peek() != "]":
+        if not first:
+            if peek() != ",":
+                raise ValueError("事件之间缺少逗号，或报告不完整")
+            buf = buf[1:]
+        if peek() != "{":
+            raise ValueError("事件记录不完整或格式不符")
+        while True:
+            try:
+                event, end = decoder.raw_decode(buf)
+                break
+            except json.JSONDecodeError:
+                extra = stream.read(max(chunk, len(buf)))
+                if not extra:
+                    raise ValueError("事件 JSON 损坏或报告被截断") from None
+                buf += extra
+        buf = buf[end:]
+        first = False
+        if not {"event_id", "execution_check", "input_checks", "contexts"} <= event.keys():
+            raise ValueError("请使用 extract_dyntralb_swap_context.py 1.2 的 analysis.json")
+        yield event
+    buf = buf[1:]
+    if peek():
+        raise ValueError("事件数组后存在多余内容")
+
+
+def pick(d, names):
+    return {k:d[k] for k in names.split() if k in d}
+
+
+def schedules(rows):
+    return [pick(r, "requests blocks") for r in rows]
+
+
+def lifecycle(records, aliases):
+    result = []
+    for r in records:
+        rid = r.get("request_id")
+        tag = None
+        if isinstance(rid, str) and rid.strip().lower() not in {"", "-", "none", "null", "na", "unknown"}:
+            tag = aliases.setdefault(rid.strip(), "R%03d" % (len(aliases) + 1))
+        result.append({"kind":r["kind"], "alias":tag})
+    return result
+
+
+def focus(e, aliases):
+    dst = pick(e, "event_id run wave step rank out incoming association")
+    check = e["execution_check"]
+    dst.update(pick(check, "status followup_outcome remote_kv_wait_count growth_tolerance_blocks"))
+    dst["pause_records"] = lifecycle(check.get("pause_records", []), aliases)
+    dst["restoration"] = pick(check["restoration"], "status next_plan_out next_plan_in schedule_aggregate_match")
+    dst["input_status"] = e["input_checks"]["status"]
+    dst["planner_inputs"] = [pick(r, "rank running waiting out incoming freeze") for r in e["planner_inputs"]]
+    dst["contexts"] = []
+    for dt in range(-3, 4):
+        rows = [r for r in e["contexts"] if r["relative_step"] == dt]
+        by_rank = {r["rank"]:r for r in rows}
+        if len(rows) != len(by_rank) or any(
+                (r["run"], r["wave"], r["step"]) != (e["run"], e["wave"], e["step"]+dt) for r in rows):
+            raise ValueError("上下文重复或跨 run/wave/step，请检查事件 %s" % e["event_id"])
+        frame = {"dt":dt}
+        for field in ("run_blocks","running_count","waiting_count","wait_blocks"):
+            frame[field] = [r[field] if r and r["observed"] and r["valid"] and not r["changed_state"] else None
+                            for r in (by_rank.get(k) for k in range(8))]
+        r = by_rank.get(e["rank"])
+        if r:
+            frame.update(pick(r,"observed valid changed_state running waiting"))
+            frame["plans"] = [pick(a, "out incoming freeze") for a in r["plans"]]
+            frame["schedules"] = schedules(r["schedules"])
+        if dt == 0:
+            frame["schedules_by_rank"] = [schedules(by_rank.get(k,{}).get("schedules",[])) for k in range(8)]
+        dst["contexts"].append(frame)
+    return dst
+
+
+def dp4_timeline(log, events, aliases):
+    # 仅解析 DP4 连续事件附近的行。切片内的 run 编号可能从 1 重新开始，按原始行号与快照核对。
+    from extract_dyntralb_swap_context import ContextExtractor
+    burst = [events[i] for i in BURST]
+    ids = {(e["run"], e["wave"]) for e in burst}
+    if len(ids) != 1:
+        raise ValueError("DP4 事件跨 run/wave，不拼接")
+    run, wave = ids.pop()
+    lines = [r["source_line"] for e in burst for r in e["contexts"] if r.get("source_line")]
+    start, stop = min(lines), max(lines)
+    ex = ContextExtractor(8)
+    with log.open(encoding="utf-8-sig", errors="replace") as f:
+        for line, raw in enumerate(islice(f, start-1, stop), start):
+            ex.feed(raw, line)
+    ex.finish()
+    hits = {(h["source_line"], h["rank"], tuple(h["out"])) for h in ex.hits}
+    local_runs = set()
+    for e in burst:
+        if (e["source_line"],4,tuple(e["out"])) not in hits:
+            raise ValueError("原日志与报告的事件行不符")
+        row = next(r for r in e["contexts"] if r["rank"] == 4 and r["relative_step"] == 0)
+        matches = [s.run for s in ex.steps.values() if (s.source_line,s.wave,s.step,s.rank) ==
+                   (row["source_line"],wave,e["step"],4) and
+                   (s.running_blocks,s.waiting_blocks) == (row["running"],row["waiting"])]
+        if len(matches) != 1:
+            raise ValueError("DP4 快照不符")
+        local_runs.add(matches[0])
+    if len(local_runs) != 1:
+        raise ValueError("日志切片内出现多个 run")
+    local = local_runs.pop()
+    frames = []
+    for step in range(min(BURST.values()), max(BURST.values())+1):
+        key = (local,wave,step,4)
+        s = ex.steps.get(key)
+        frame = {"step":step, "observed":s is not None}
+        if s:
+            frame.update(valid=s.valid, changed_state=key in ex.conflicts, running=s.running_blocks,
+                         waiting=s.waiting_blocks, schedules=schedules(ex.schedules.get(key, [])),
+                         plans=[dict(out=a["out_blocks"],incoming=a["in_blocks"],freeze=a["freeze"])
+                                for a in ex.lb_index.get(key, [])],
+                         lifecycle=lifecycle(ex.lifecycle.get(key, []), aliases))
+        frames.append(frame)
+    return dict(run=run, wave=wave, rank=4, steps=frames)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path, nargs="?", default=Path("1215-lb/analysis.json"))
+    parser.add_argument("--log", type=Path, help="可选，生成该报告时使用的 decoder_lb.log")
+    args = parser.parse_args()
+    selected = {}
+    with args.report.open(encoding="utf-8-sig") as f:
+        for e in read_events(f):
+            n = e["event_id"]
+            if n not in WANTED:
+                continue
+            if (n in selected or (e["step"],e["rank"]) != WANTED[n] or
+                    e["execution_check"]["status"] != ("OTHER_CHANGES" if n in ANOMALIES else "FULL_SWAP")):
+                parser.error("事件 %s 与 1215-lb 的编号、step、DP 或状态不符，请核对输入文件" % n)
+            selected[n] = e
+    if set(WANTED) != set(selected):
+        parser.error("缺少指定事件 %s" % sorted(set(WANTED)-set(selected)))
+    aliases = {}
+    result = dict(anomalies=sorted(ANOMALIES), dp4_burst=list(BURST),
+                  events=[focus(selected[i], aliases) for i in sorted(selected)])
+    if args.log and args.log.is_file():
+        try:
+            result["dp4_timeline"] = dp4_timeline(args.log, selected, aliases)
+        except (Exception, SystemExit) as exc:
+            print("DP4 补充时间线校验未通过，保留原 JSON 的上下文。", exc)
+    if "dp4_timeline" in result:
+        frames = result["dp4_timeline"]["steps"]
+        print("DP4 770 至 892 步，实有快照 %d/123" % sum(r["observed"] for r in frames))
+    else:
+        print("仅使用 analysis.json，DP4 相邻事件之间可能缺步。")
+    for event in result["events"]:
+        if event["event_id"] in BURST:
+            tags = [x["alias"] or "?" for x in event["pause_records"]]
+            print("DP4 #%s step=%s PAUSE=%s" % (event["event_id"],event["step"],",".join(tags) or "未记录"))
+    target = args.report.with_name("focus_1215.json")
+    data = json.dumps(result, ensure_ascii=False, separators=(",",":"))
+    i = 1
+    while True:
+        try:
+            with target.open("x", encoding="utf-8") as f:
+                f.write(data + "\n")
+            break
+        except FileExistsError:
+            i += 1
+            target = args.report.with_name("focus_1215_%d.json" % i)
+    print("已提取 23 条，%.1f KiB，文件 %s" % (target.stat().st_size / 1024, target))
+
+
+if __name__ == "__main__":
+    main()
+FOCUS_1215_PY
+
