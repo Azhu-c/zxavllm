@@ -1,3 +1,44 @@
+(Worker_TP2 pid=1324686) INFO 12-15 10:27:47 [mooncake_connector.py:303] KVCacheSendingThread started listening on path: tcp://61.28.30.29:30002. Thread: tp_rank=2, pp_rank=0, pcp_rank=0
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343] EngineCore failed to start.
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343] Traceback (most recent call last):
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/core.py", line 1312, in run_engine_core
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/core.py", line 1070, in __init__
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     super().__init__(
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/core.py", line 143, in __init__
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     return func(*args, **kwargs)
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/engine/core.py", line 326, in _initialize_kv_caches
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/abstract.py", line 120, in initialize_from_config
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     self.collective_rpc("initialize_from_config", args=(kv_cache_configs,))
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 427, in collective_rpc
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     return future if non_block else future.result()
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]                                     ^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 96, in result
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     return super().result()
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]            ^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/usr/local/python3.11.10/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     return self.__get_result()
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/usr/local/python3.11.10/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     raise self._exception
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 100, in _wait_for_response
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     response = self.aggregate(self.get_response())
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]                               ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]   File "/home/y00906461/20260228_vllm_ascend/20260713_pr_vllm_ascend/vllm/vllm/v1/executor/multiproc_executor.py", line 416, in get_response
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343]     raise RuntimeError(
+(EngineCore pid=1324297) ERROR 12-15 10:27:50 [core.py:1343] RuntimeError: Worker failed with error 'TransferEngine initialization failed with ret_value: -1', please check the stack trace above for the root cause
+
+
+
 INFO 12-04 18:55:50 [__init__.py:52] Available plugins for group vllm.platform_plugins:
 INFO 12-04 18:55:50 [__init__.py:54] - ascend -> vllm_ascend:register
 INFO 12-04 18:55:50 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
