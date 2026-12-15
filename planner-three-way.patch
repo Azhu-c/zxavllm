@@ -1,0 +1,117 @@
+diff --git a/vllm_ascend/core/dyntra_lb_planner.py b/vllm_ascend/core/dyntra_lb_planner.py
+index 134a1f970897d238a55b5cfb9d7cfaed6e82aaa2..e2858de3e3dede4c658de7b6bd14be0b9c5b18c0 100644
+--- a/vllm_ascend/core/dyntra_lb_planner.py
++++ b/vllm_ascend/core/dyntra_lb_planner.py
+@@ -4,7 +4,7 @@
+ """CPU-only DyntraLB planner; no torch or vLLM runtime is required."""
+ 
+ from collections.abc import Sequence
+-from typing import Literal, TypedDict
++from typing import Literal, NamedTuple, TypedDict
+ 
+ 
+ class _RequestItem(TypedDict):
+@@ -33,6 +33,12 @@ class IndexedModification(_Modification, total=False):
+     in_slots: list[int]
+ 
+ 
++class _NetScore(NamedTuple):
++    peak: int
++    bubble: float
++    throughput: float
++
++
+ def balance_load(
+     requests_by_rank: Sequence[tuple[Sequence[int], int]],
+     dev_num: int,
+@@ -57,7 +63,8 @@ def balance_load(
+ ) -> list[IndexedModification]:
+     if dev_num <= 0:
+         raise ValueError("dev_num must be positive")
+-    # Keep all Running slots in the load and slot counts, even while protected.
++    # Keep protected requests in every load and slot count. The final choice
++    # may cancel proposed pauses, but never adds a new outgoing slot.
+     pause_locked = {(rank, slot) for rank, slot in pause_protected}
+     modifications: list[IndexedModification] = [{"out_blk": [], "in_blk": [], "freeze": False} for _ in range(dev_num)]
+ 
+@@ -296,6 +303,8 @@ def balance_load(
+                 cp_protected.add((rank, slot))
+                 used_owners.add(rank)
+ 
++    # Generate feasible proposals with the existing gain, KV and pause gates.
++    # The actions below are provisional: even a drop can still include a fill.
+     iteration = 0
+     while iteration < max_iters:
+         cards_data.sort(key=lambda x: x["tot_blk"], reverse=True)
+@@ -330,6 +339,62 @@ def balance_load(
+             break
+         iteration += 1
+ 
++    # Compare the three *net* actions for the same outgoing slots. In
++    # particular, holding the rank must also undo its speculative fill.
++    projected = {c["card_idx"]: (c["tot_blk"], len(c["running"])) for c in cards_data}
++
++    def choose_net_action(rank: int, outgoing: list[int], incoming: list[int]) -> tuple[list[int], list[int]]:
++        others = [state for idx, state in projected.items() if idx != rank]
++        other_peak = max((blocks for blocks, _ in others), default=0)
++        other_blocks = sum(blocks for blocks, _ in others)
++        other_count = sum(count for _, count in others)
++        other_cost = max((rank_cost(blocks, count) for blocks, count in others), default=0.0)
++
++        def score(blocks: int, count: int, pauses: int) -> _NetScore:
++            peak = max(other_peak, blocks)
++            bubble = peak - (other_blocks + blocks) / dev_num
++            latency = step_latency_fixed_us + max(other_cost, rank_cost(blocks, count))
++            latency += pauses * pause_step_cost
++            total = other_count + count
++            throughput = total / latency if latency > 0 else float("inf")
++            return _NetScore(peak, bubble, throughput if total else 0.0)
++
++        original = original_running[rank]
++        hold_state = (sum(original.values()), len(original))
++        drop_state = (hold_state[0] - sum(original[s] for s in outgoing), len(original) - len(outgoing))
++        hold = score(*hold_state, 0)
++        drop = score(*drop_state, len(outgoing))
++        swap = score(*projected[rank], len(outgoing)) if incoming else None
++
++        # Use the same hold baseline for both actions. The earlier proposal
++        # gates still apply. Omitting In does not incur a second gain hurdle.
++        def improves_hold(candidate: _NetScore, *, paired: bool) -> bool:
++            if candidate.peak > hold.peak or candidate.bubble >= hold.bubble:
++                return False
++            if paired and candidate.peak == hold.peak and min_balance_gain is not None:
++                return (
++                    hold.bubble - candidate.bubble >= min_balance_gain * hold.bubble
++                    and candidate.throughput >= hold.throughput * (1 - max_balance_throughput_loss)
++                )
++            return candidate.throughput >= hold.throughput
++
++        # Prefer concurrency on a tie. Dropping In must win on *both* load
++        # metrics without losing throughput, even if the swap itself is weak.
++        prefer_drop = swap is None or (
++            drop.peak < swap.peak
++            and drop.bubble < swap.bubble
++            and drop.throughput >= swap.throughput
++        )
++        if prefer_drop and other_count + drop_state[1] > 0 and improves_hold(drop, paired=False):
++            projected[rank] = drop_state
++            return outgoing, []
++        if swap is not None and improves_hold(swap, paired=True):
++            return outgoing, incoming
++        projected[rank] = hold_state
++        return [], []
++
++    # Resolve one rank at a time in deterministic order. Later comparisons
++    # include earlier decisions. Pure admissions bypass this pass.
+     for card in cards_data:
+         rank = card["card_idx"]
+         # Derive the final diff by identity. Equal block counts do not identify
+@@ -337,6 +402,8 @@ def balance_load(
+         selected = {item["slot"] for item in card["running"]}
+         out_slots = [slot for slot in original_running[rank] if slot not in selected]
+         in_slots = [slot for slot in original_waiting[rank] if slot in selected]
++        if out_slots:
++            out_slots, in_slots = choose_net_action(rank, out_slots, in_slots)
+         mod = modifications[rank]
+         mod["out_blk"] = [original_running[rank][slot] for slot in out_slots]
+         mod["in_blk"] = [original_waiting[rank][slot] for slot in in_slots]
