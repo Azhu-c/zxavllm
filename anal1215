@@ -1,3 +1,65 @@
+# python -u extract_dyntralb_swap_context.py  /home/zWX1544456/ycp/vllm_serve_run/261215/decoder_lb.log --before 3 --after 3 --ranks 8 -o 1215-changed
+命中 28 条 Out非空且Freeze=False；关联到step 28 条。
+输出：/home/zWX1544456/vllm-extrat-tool/dp-step-load-analysis/dyntralb-swap-context-tool/1215-changed
+下一步核验优先查看 execution_checks.csv；完整报告见 analysis.txt。
+事件1 step=511 DP2 -> step=512: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件2 step=529 DP2 -> step=530: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=NOT_OBSERVED
+事件3 step=800 DP2 -> step=801: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件4 step=808 DP2 -> step=809: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件5 step=816 DP2 -> step=817: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件6 step=909 DP2 -> step=910: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件7 step=924 DP2 -> step=925: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件8 step=1222 DP7 -> step=1223: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件9 step=1248 DP7 -> step=1249: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件10 step=1274 DP7 -> step=1275: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件11 step=1513 DP0 -> step=1514: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件12 step=1555 DP0 -> step=1556: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件13 step=1563 DP0 -> step=1564: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件14 step=1571 DP0 -> step=1572: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件15 step=1579 DP0 -> step=1580: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件16 step=1587 DP0 -> step=1588: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件17 step=1595 DP0 -> step=1596: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件18 step=1603 DP0 -> step=1604: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件19 step=1611 DP0 -> step=1612: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件20 step=1619 DP0 -> step=1620: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=NOT_OBSERVED
+事件21 step=1627 DP0 -> step=1628: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件22 step=1635 DP0 -> step=1636: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件23 step=1640 DP0 -> step=1641: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件24 step=1643 DP0 -> step=1644: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件25 step=1675 DP0 -> step=1676: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件26 step=2365 DP4 -> step=2366: OTHER_CHANGES（存在其他队列变化，无法确认）；后续换回检查=NOT_OBSERVED
+事件27 step=2375 DP4 -> step=2376: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+事件28 step=2415 DP4 -> step=2416: FULL_SWAP（下一步符合完整换出换入）；后续换回检查=NOT_OBSERVED
+执行检查已按日志完成；未提供服务器planner/实际参数，完整算法合规仍需核对源码和参数。
+
+# python summarize_dyntralb_swaps.py /home/zWX1544456/vllm-extrat-tool/dp-step-load-analysis/dyntralb-swap-context-tool/1215-changed/analysis.json
+换出事件=28  独立决策步=28  未关联事件=0  冲突步=0
+T+1 执行  FULL_SWAP=25 OTHER_CHANGES=3
+换回检查  NOT_OBSERVED=28
+FULL_SWAP  见PAUSE=25  该DP远端等待>0=5  等待数未知=0  换回尺寸一致=0
+OTHER_CHANGES  见PAUSE=3  该DP远端等待>0=1  等待数未知=0  换回尺寸一致=0
+按 run/wave/step 去重。B=max(Running blocks)−均值，越小越均衡。各列相对 T，改善/持平/变差/缺证。
+计划  28/0/0/0  平均Δ=-17.156
+调度  28/0/0/0  平均Δ=-17.156
+T+1  28/0/0/0  平均Δ=-16.964
+T+2  28/0/0/0  平均Δ=-16.862
+FULL_SWAP 的 25 步，T+1  25/0/0/0  平均Δ=-17.670
+OTHER_CHANGES 的 3 步，T+1  3/0/0/0  平均Δ=-11.083
+T+1 改善 28 步，其中全局 Running 请求数减少 8 步。
+计划改善且有 T+1 的 28 步，T+1  28/0/0/0  平均Δ=-16.964
+输入检查  CONSISTENT_INPUT=28  规划重放  NOT_RUN=28
+NOT_RUN 表示未重放，无法据此核验收益门槛。
+
+
+
+
+
+
+
+
+
+
+
 # python -u extract_dyntralb_swap_context.py  /home/zWX1544456/ycp/vllm_serve_run/261215/decoder_lb.log --before 3 --after 3 --ranks 8 -o 1215-lb
 命中 56 条 Out非空且Freeze=False；关联到step 56 条。
 输出：/home/zWX1544456/vllm-extrat-tool/dp-step-load-analysis/dyntralb-swap-context-tool/1215-lb
