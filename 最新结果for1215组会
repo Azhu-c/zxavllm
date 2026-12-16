@@ -92,3 +92,134 @@ P50 ITL (ms):                           0.01
 P90 ITL (ms):                           91.50
 P99 ITL (ms):                           633.18
 说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+========== 3 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1000.00
+Request rate configured (RPS):          400.00
+Benchmark duration (s):                 213.98
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             14.02
+Output token throughput (tok/s):        2456.99
+Peak output token throughput (tok/s):   6638.00
+Peak concurrent requests:               1032.33
+Total token throughput (tok/s):         9617.27
+Mean TTFT (ms):                         47106.20
+Median TTFT (ms):                       42681.86
+P50 TTFT (ms):                          42681.86
+P90 TTFT (ms):                          88483.97
+P99 TTFT (ms):                          142083.87
+Mean TPOT (ms):                         44.98
+Median TPOT (ms):                       40.63
+P50 TPOT (ms):                          40.63
+P90 TPOT (ms):                          61.38
+P99 TPOT (ms):                          169.23
+Mean ITL (ms):                          42.20
+Median ITL (ms):                        0.01
+P50 ITL (ms):                           0.01
+P90 ITL (ms):                           127.49
+P99 ITL (ms):                           357.46
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+========== 3 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1000.00
+Request rate configured (RPS):          400.00
+Benchmark duration (s):                 197.08
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             15.22
+Output token throughput (tok/s):        2667.54
+Peak output token throughput (tok/s):   5773.67
+Peak concurrent requests:               1032.33
+Total token throughput (tok/s):         10441.42
+Mean TTFT (ms):                         43504.52
+Median TTFT (ms):                       37465.17
+P50 TTFT (ms):                          37465.17
+P90 TTFT (ms):                          84810.89
+P99 TTFT (ms):                          141297.02
+Mean TPOT (ms):                         39.67
+Median TPOT (ms):                       38.55
+P50 TPOT (ms):                          38.55
+P90 TPOT (ms):                          49.30
+P99 TPOT (ms):                          107.55
+Mean ITL (ms):                          38.53
+Median ITL (ms):                        16.97
+P50 ITL (ms):                           16.97
+P90 ITL (ms):                           99.74
+P99 ITL (ms):                           278.41
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+========== 3 轮结果平均值 ==========
+Successful requests:                    3000.00
+Failed requests:                        0.00
+Maximum request concurrency:            1000.00
+Request rate configured (RPS):          400.00
+Benchmark duration (s):                 196.64
+Total input tokens:                     1531947.00
+Total generated tokens:                 525675.00
+Request throughput (req/s):             15.26
+Output token throughput (tok/s):        2673.36
+Peak output token throughput (tok/s):   4346.67
+Peak concurrent requests:               1027.00
+Total token throughput (tok/s):         10464.21
+Mean TTFT (ms):                         43426.07
+Median TTFT (ms):                       37454.70
+P50 TTFT (ms):                          37454.70
+P90 TTFT (ms):                          83523.76
+P99 TTFT (ms):                          140820.86
+Mean TPOT (ms):                         39.69
+Median TPOT (ms):                       38.57
+P50 TPOT (ms):                          38.57
+P90 TPOT (ms):                          47.99
+P99 TPOT (ms):                          109.31
+Mean ITL (ms):                          38.39
+Median ITL (ms):                        14.76
+P50 ITL (ms):                           14.76
+P90 ITL (ms):                           103.09
+P99 ITL (ms):                           263.67
+说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
+
+
+
+
+
+
+
+
+
+
