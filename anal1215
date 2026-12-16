@@ -1,3 +1,24 @@
+全部非空计划
+SWAP     = 28
+OUT_ONLY = 82
+IN_ONLY  = 2826
+总换出次数 = 110
+纯Out占比 = 74.55%
+
+各DP统计
+DP     SWAP    OUT_ONLY    IN_ONLY
+DP0    15      22          396
+DP1    0       2           330
+DP2    7       41          335
+DP3    0       0           364
+DP4    3       7           344
+DP5    0       0           343
+DP6    0       6           360
+DP7    3       4           354
+
+
+
+
 统计纯out
 python - <<'PY'
 import re
