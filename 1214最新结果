@@ -153,6 +153,14 @@ P99 ITL (ms):                           633.18
 说明：这里是各轮指标的算术平均；P99 等百分位的平均不是所有请求合并后的百分位。
 
 
+
+终端会输出这些精简数据：
+- 均衡度：Running CV、bubble、最大最小差距的均值和 P95。
+- 各 DP 负载：平均 Running/Waiting blocks 和请求数。
+- KV 占用：均值、P95、峰值、≥85%/90%/95%的次数及占比，以及逐 step 的跨 DP 差距。
+- 设备利用率和交换：各 worker 的 Cube/Vector/NPU 汇总、换出计划次数。
+直接把 BEGIN_DP_SUMMARY 到 END_DP_SUMMARY 的全部内容复制给我即可。 不生成新文件。你的 128 日志片段汇总后只有 41 行、约3.3KB，已通过8项检查。
+
 这个是mix-3000，高负载情况下分步分析的结果
 # python -u summarize_dp_load.py 1214log-bl 1214log-lb
 BEGIN_DP_SUMMARY v1 dir=1214log-bl log=decoder_bl-log.log
