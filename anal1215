@@ -1,3 +1,65 @@
+统计纯out
+python - <<'PY'
+import re
+from collections import Counter, defaultdict
+
+path = "/home/zWX1544456/ycp/vllm_serve_run/261215/decoder_lb.log"
+
+pattern = re.compile(
+    r"DP(\d+)\s*\|\s*"
+    r"Out:\s*\[([^\]]*)\]\s*\|\s*"
+    r"In:\s*\[([^\]]*)\]\s*\|\s*"
+    r"Freeze:\s*(True|False)"
+)
+
+counts = Counter()
+by_dp = defaultdict(Counter)
+
+with open(path, encoding="utf-8", errors="ignore") as f:
+    for line in f:
+        for m in pattern.finditer(line):
+            dp, out, inc, freeze = m.groups()
+
+            out = out.strip()
+            inc = inc.strip()
+
+            if out and inc:
+                kind = "SWAP"
+            elif out:
+                kind = "OUT_ONLY"
+            elif inc:
+                kind = "IN_ONLY"
+            else:
+                continue
+
+            counts[kind] += 1
+            by_dp[int(dp)][kind] += 1
+
+print("全部非空计划")
+print("SWAP     =", counts["SWAP"])
+print("OUT_ONLY =", counts["OUT_ONLY"])
+print("IN_ONLY  =", counts["IN_ONLY"])
+
+total_out = counts["SWAP"] + counts["OUT_ONLY"]
+
+print("总换出次数 =", total_out)
+
+if total_out:
+    print("纯Out占比 = %.2f%%" %
+          (100 * counts["OUT_ONLY"] / total_out))
+
+print("\n各DP统计")
+print("DP     SWAP    OUT_ONLY    IN_ONLY")
+
+for dp in sorted(by_dp):
+    c = by_dp[dp]
+    print(f"DP{dp:<4} {c['SWAP']:<7} "
+          f"{c['OUT_ONLY']:<11} {c['IN_ONLY']}")
+PY
+
+
+
+
 # python -u extract_dyntralb_swap_context.py  /home/zWX1544456/ycp/vllm_serve_run/261215/decoder_lb.log --before 3 --after 3 --ranks 8 -o 1215-changed
 命中 28 条 Out非空且Freeze=False；关联到step 28 条。
 输出：/home/zWX1544456/vllm-extrat-tool/dp-step-load-analysis/dyntralb-swap-context-tool/1215-changed
